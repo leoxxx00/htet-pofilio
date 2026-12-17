@@ -1,160 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <title>Contact Me - Htet Paing Aung</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<meta name="description" content="Contact Htet Paing (Leon) Aung about AI research, embedded systems, engineering and collaboration.">
+<title>Contact Me - Htet Paing Aung</title>
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}::selection{background:var(--accent);color:#07172c}.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}.skip:focus{top:8px}
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{color:var(--muted);font-size:14px;font-weight:600}.nav-links a:hover{color:var(--accent)}.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
+main{flex:1;padding:69px 0 76px}.intro{margin:0 0 33px}.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}.back:hover{text-decoration:underline}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.intro p{max-width:600px;color:var(--muted);font-size:17px;margin:0}
+.contact-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:stretch}.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}.email-card{background:radial-gradient(ellipse at 85% 0%,#315b9266,transparent 70%),linear-gradient(155deg,#152e4e,#101c30);border-color:#608ec077;display:flex;flex-direction:column}.channel{display:flex;align-items:center;gap:13px;margin-bottom:24px}.channel-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,#365e92,#183350);border:1px solid #91c6ff60;color:#dbedff;font-weight:800;font-size:20px;flex-shrink:0}.channel h2{margin:0;font-size:19px;letter-spacing:-.025em}.channel small{display:block;color:var(--muted);font-size:13px}.email-address{display:block;color:#f3f8ff;font-size:clamp(1.23rem,3vw,2rem);letter-spacing:-.04em;font-weight:650;overflow-wrap:anywhere;line-height:1.3;margin:1px 0 12px}.email-address:hover{color:var(--accent)}.card p{margin:0 0 22px;color:var(--muted);font-size:15px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}.primary:hover{background:#b5dcff}.status{color:var(--accent);min-height:21px;margin-top:10px;font-size:13px}.status:empty{margin-top:0;min-height:0}.side{display:grid;grid-template-rows:auto auto;gap:17px}.side .card{padding:22px 25px}.side .channel{margin-bottom:12px}.side .channel-icon{width:38px;height:38px;font-size:17px;border-radius:11px}.side .card p{margin-bottom:16px}.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}.link:hover{text-decoration:underline}.location-title{margin:0;font-size:17px;font-weight:650}.location-copy{color:var(--muted);font-size:14px;margin-top:3px}.topics{margin-top:22px;border:1px solid #54709942;border-radius:20px;background:#0d1b30a1;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.topics h2{font-size:17px;letter-spacing:-.02em;margin:0;white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;color:#bed2ef;border:1px solid #7397c730;background:#a5c7ff0c;border-radius:20px;padding:5px 12px}.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}.footer nav{display:flex;gap:18px;flex-wrap:wrap}.footer a:hover{color:var(--accent)}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.nav-links{gap:15px}.contact-grid{gap:15px}main{padding:55px 0 65px}}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.nav{min-height:64px}.menu{display:block}.brand{font-size:14px}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;padding:16px 18px;background:#071121;border-bottom:1px solid var(--line);flex-direction:column;gap:5px;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:10px}.contact-grid{grid-template-columns:1fr}.card{padding:23px}.side .card{padding:22px}.topics{align-items:flex-start;flex-direction:column;gap:12px;padding:20px}main{padding:37px 0 47px}.intro{margin-bottom:25px}.back{margin-bottom:19px}.footer .wrap{align-items:flex-start;flex-direction:column}.footer nav{gap:14px}}
+@media(max-width:400px){.actions .btn{flex:1 1 auto;padding:11px 15px}.card{padding:20px}.email-address{font-size:1.28rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-    body {
-      font-family: 'Roboto', sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 0;
-      background: 
-        /* Background image */
-        url('https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/6312565/shutterstock_154744394.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400') no-repeat center center fixed,
-        /* Radial gradient overlay */
-        radial-gradient(circle, #0f2027, #203a43, #2c5364); 
-      background-size: cover;
-      color: #d1e8ff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 100vh;
-    }
+/* Original background artwork and contact details, styled to match the portfolio. */
+body{background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e9c 0%,#08142644 54%,transparent 82%),linear-gradient(180deg,rgba(5,13,27,.88),rgba(5,13,27,.95)),url("https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/6312565/shutterstock_154744394.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400") center center / cover no-repeat fixed,#050d1b}
+.postal-address{font-style:normal;font-size:15px;line-height:1.75;margin:14px 0 0;color:var(--text);padding:13px 15px;border:1px solid #7397c730;border-radius:12px;background:#a5c7ff08}
+.side .card:last-child .channel{margin-bottom:0}
+@media(max-width:440px){.brand{font-size:13px;gap:8px}.mark{width:32px;height:32px;font-size:14px}}
 
-    header {
-      background: rgba(13, 27, 42, 0.9);
-      color: white;
-      padding: 2rem;
-      text-align: center;
-      box-shadow: 0 8px 15px rgba(0, 255, 255, 0.2);
-      border-bottom: 2px solid #1b9aaa;
-    }
-
-    header h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 2.5rem;
-      color: #00ffea;
-      text-shadow: 0 0 10px #00ffea, 0 0 20px #00ffea;
-      margin: 0;
-    }
-
-    main {
-      padding: 2rem;
-      flex-grow: 1;
-    }
-
-    section {
-      background: rgba(13, 27, 42, 0.9);
-      padding: 2rem;
-      border-radius: 15px;
-      box-shadow: 0 8px 20px rgba(0, 255, 255, 0.2);
-      border: 1px solid #1b9aaa;
-      max-width: 600px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    h1 {
-      color: #1b9aaa;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 2rem;
-      text-shadow: 0 0 10px #1b9aaa;
-    }
-
-    p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
-    }
-
-    a {
-      color: #00ffea;
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
-
-    a:hover {
-      color: #f4d35e;
-    }
-
-    nav {
-      background: rgba(13, 27, 42, 0.9);
-      padding: 1rem;
-      text-align: center;
-      box-shadow: 0 -8px 15px rgba(0, 255, 255, 0.2);
-      border-top: 2px solid #1b9aaa;
-    }
-
-    nav a {
-      color: #00ffea;
-      margin: 0 1rem;
-      font-weight: bold;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.2rem;
-      text-shadow: 0 0 8px #00ffea;
-      transition: color 0.3s;
-    }
-
-    nav a:hover {
-      color: #f4d35e;
-    }
-
-    img {
-      border: none;
-      border-radius: 8px;
-      margin-top: 0.5rem;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    hr {
-      border: 1px solid #1b9aaa;
-    }
-
-    /* Small screen adjustments */
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2rem;
-      }
-
-      h1 {
-        font-size: 1.75rem;
-      }
-
-      nav a {
-        font-size: 1rem;
-      }
-    }
-  </style>
+</style>
 </head>
-
 <body>
-  <header>
-    <h1>Htet Paing Aung</h1>
-  </header>
-
-  <main>
-    <section>
-      <h1>Contact Me</h1>
-      <p>Email: <a href="mailto:resberrypi@gmail.com">resberrypi@gmail.com</a></p>
-      <p>Address:</p>
-      <p>
-        5 TAUNTON AVE LAMPTON<br />
-        HOUNSLOW, TW3 4AG<br />
-        London, UK <br />
-      </p>
-    </section>
-  </main>
-
-  <nav>
-    <a href="./about.html">About Me</a>
-    <a href="mailto:resberrypi@gmail.com">Contact Me</a>
-    <a href="https://www.linkedin.com/in/htet-paing-aung-575468282" target="_blank">LinkedIn</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Leon Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a><a href="../index.html#projects">Projects</a><a href="./about.html">About Me</a><a href="../index.html#journey">Journey</a><a href="./certs.html">Certificates</a><a href="./contact.html" aria-current="page">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<section class="intro" aria-labelledby="page-title">
+<a class="back" href="../index.html">← Back to portfolio</a>
+<div class="eyebrow">Get in touch</div>
+<h1 id="page-title">Contact <span>Me.</span></h1>
+<p>I'm Leon, an AI researcher and engineer. I welcome conversations about research, engineering, collaboration and building responsible technology.</p>
+</section>
+<div class="contact-grid">
+<section class="card email-card" aria-labelledby="email-title">
+<div class="channel"><span class="channel-icon" aria-hidden="true">@</span><div><h2 id="email-title">Email me</h2><small>For direct enquiries and collaboration</small></div></div>
+<a class="email-address" href="mailto:resberrypi@gmail.com">resberrypi@gmail.com</a>
+<p>Have a project, research idea or question? Send me an email — I’d be happy to hear from you.</p>
+<div class="actions"><a class="btn primary" href="mailto:resberrypi@gmail.com">Send email <span aria-hidden="true">↗</span></a><button class="btn" type="button" id="copy-email">Copy email</button></div>
+<div class="status" id="copy-status" role="status" aria-live="polite"></div>
+</section>
+<div class="side">
+<section class="card" aria-labelledby="linkedin-title">
+<div class="channel"><span class="channel-icon" aria-hidden="true">in</span><div><h2 id="linkedin-title">LinkedIn</h2><small>Htet Paing (Leon) Aung</small></div></div>
+<p>Connect with me to follow my research, projects and professional journey.</p>
+<a class="link" href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">View LinkedIn profile <span aria-hidden="true">↗</span></a>
+</section>
+<section class="card" aria-labelledby="location-title">
+<div class="channel"><span class="channel-icon" aria-hidden="true">◎</span><div><h2 id="location-title" class="location-title">Address</h2><div class="location-copy">London, United Kingdom</div></div></div>
+<address class="postal-address">5 TAUNTON AVE LAMPTON<br>HOUNSLOW, TW3 4AG<br>London, UK</address>
+</section>
+</div>
+</div>
+<section class="topics" aria-labelledby="topics-title"><h2 id="topics-title">Let's talk about</h2><div class="chips"><span class="chip">AI research &amp; safety</span><span class="chip">LLMs &amp; machine learning</span><span class="chip">Embedded systems &amp; FPGA</span><span class="chip">Research collaboration</span></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><nav aria-label="Footer navigation"><a href="../index.html">Home</a><a href="./about.html">About Me</a><a href="mailto:resberrypi@gmail.com">Contact Me</a><a href="./certs.html">Certificates</a><a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
+<script>
+(()=>{
+const button=document.getElementById('copy-email'),status=document.getElementById('copy-status');
+button.addEventListener('click',async()=>{const address='resberrypi@gmail.com';let copied=false;try{await navigator.clipboard.writeText(address);copied=true}catch{const field=document.createElement('textarea');field.value=address;field.style.position='fixed';field.style.left='-9999px';document.body.appendChild(field);field.select();try{copied=document.execCommand('copy')}catch{}finally{field.remove()}button.focus()}status.textContent=copied?'Email address copied.':'Copy unavailable. Select the email address above to copy it.'});
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
+})();
+</script>
 </body>
-
 </html>
