@@ -1,170 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Htet Paing Aung's Profile</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<meta name="description" content="Meet Htet Paing (Leon) Aung, an AI researcher and embedded systems engineer. Explore his projects, education and music.">
+<title>About Me | Htet Paing Aung</title>
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
 
-        body {
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-            /* Add background image with gradient overlay */
-            background: 
-                linear-gradient(135deg, rgba(15, 32, 39, 0.8), rgba(32, 58, 67, 0.8), rgba(44, 83, 100, 0.8)),
-                url('https://media.wired.com/photos/65989cb9c256c0f1447f298c/master/pass/WW2024_1423783201_SECURITY_Scott-Shapiro.jpg') no-repeat center center fixed;
-            background-size: cover;
-            color: #d1e8ff;
-            display: flex;
-            justify-content: center;
-            background-blend-mode: overlay;
-        }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#07172c}
+.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}
+.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}
+.skip:focus{top:8px}
 
-        .container {
-            max-width: 800px;
-            background-color: #112240;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 8px 16px rgba(0, 255, 255, 0.2);
-            border: 1px solid #00ffea;
-        }
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
 
-        h1, h2, h3 {
-            color: #00ffea;
-            text-shadow: 0 0 10px #00ffea, 0 0 20px #1b9aaa;
-        }
+main{flex:1;padding:69px 0 76px}
+.intro{margin:0 0 33px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}
+h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}
+h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.intro p{max-width:600px;color:var(--muted);font-size:17px;margin:0}
 
-        p {
-            font-size: 1.1rem;
-            color: #b3d9ff;
-        }
+.contact-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:stretch}
+.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}
+.email-card{background:radial-gradient(ellipse at 85% 0%,#315b9266,transparent 70%),linear-gradient(155deg,#152e4e,#101c30);border-color:#608ec077;display:flex;flex-direction:column}
+.channel{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+.channel-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,#365e92,#183350);border:1px solid #91c6ff60;color:#dbedff;font-weight:800;font-size:20px;flex-shrink:0}
+.channel h2{margin:0;font-size:19px;letter-spacing:-.025em}
+.channel small{display:block;color:var(--muted);font-size:13px}
+.email-address{display:block;color:#f3f8ff;font-size:clamp(1.23rem,3vw,2rem);letter-spacing:-.04em;font-weight:650;overflow-wrap:anywhere;line-height:1.3;margin:1px 0 12px}
+.email-address:hover{color:var(--accent)}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.status{color:var(--accent);min-height:21px;margin-top:10px;font-size:13px}
+.status:empty{margin-top:0;min-height:0}
+.side{display:grid;grid-template-rows:auto auto;gap:17px}
+.side .card{padding:22px 25px}
+.side .channel{margin-bottom:12px}
+.side .channel-icon{width:38px;height:38px;font-size:17px;border-radius:11px}
+.side .card p{margin-bottom:16px}
+.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}
+.link:hover{text-decoration:underline}
+.location-title{margin:0;font-size:17px;font-weight:650}
+.location-copy{color:var(--muted);font-size:14px;margin-top:3px}
+.topics{margin-top:22px;border:1px solid #54709942;border-radius:20px;background:#0d1b30a1;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topics h2{font-size:17px;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;color:#bed2ef;border:1px solid #7397c730;background:#a5c7ff0c;border-radius:20px;padding:5px 12px}
+.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a:hover{color:var(--accent)}
 
-        .section {
-            margin-bottom: 30px;
-        }
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}
+.nav-links{gap:15px}
+.contact-grid{gap:15px}
+main{padding:55px 0 65px}
+}
 
-        .section h2 {
-            border-bottom: 2px solid #00ffea;
-            padding-bottom: 10px;
-        }
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}
+.nav{min-height:64px}
+.menu{display:block}
+.brand{font-size:14px}
+.nav-links{display:none;position:absolute;top:64px;left:0;right:0;padding:16px 18px;background:#071121;border-bottom:1px solid var(--line);flex-direction:column;gap:5px;align-items:stretch}
+.nav-links.open{display:flex}
+.nav-links a{padding:10px}
+.contact-grid{grid-template-columns:1fr}
+.card{padding:23px}
+.side .card{padding:22px}
+.topics{align-items:flex-start;flex-direction:column;gap:12px;padding:20px}
+main{padding:37px 0 47px}
+.intro{margin-bottom:25px}
+.back{margin-bottom:19px}
+.footer .wrap{align-items:flex-start;flex-direction:column}
+.footer nav{gap:14px}
+}
 
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
+@media(max-width:400px){.actions .btn{flex:1 1 auto;padding:11px 15px}
+.card{padding:20px}
+.email-address{font-size:1.28rem}
+}
 
-        ul li {
-            background: rgba(17, 34, 64, 0.8);
-            margin: 5px 0;
-            padding: 12px;
-            border-radius: 6px;
-            box-shadow: 0 0 8px rgba(0, 255, 234, 0.2);
-            color: #f4d35e;
-        }
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
+}
 
-        ul li:hover {
-            background: rgba(17, 34, 64, 1);
-            transform: scale(1.02);
-        }
 
-        a {
-            color: #00ffea;
-            text-decoration: none;
-            font-weight: bold;
-        }
+/* Original background artwork and contact details, styled to match the portfolio. */
+body{background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e9c 0%,#08142644 54%,transparent 82%),linear-gradient(180deg,rgba(5,13,27,.88),rgba(5,13,27,.95)),url("https://media.wired.com/photos/65989cb9c256c0f1447f298c/master/pass/WW2024_1423783201_SECURITY_Scott-Shapiro.jpg") center center / cover no-repeat fixed,#050d1b}
 
-        a:hover {
-            color: #f4d35e;
-            text-decoration: underline;
-        }
+.postal-address{font-style:normal;font-size:15px;line-height:1.75;margin:14px 0 0;color:var(--text);padding:13px 15px;border:1px solid #7397c730;border-radius:12px;background:#a5c7ff08}
 
-        .contact-info {
-            color: #f4d35e;
-        }
+.side .card:last-child .channel{margin-bottom:0}
 
-        .contact-info a {
-            color: #00ffea;
-        }
+@media(max-width:440px){.brand{font-size:13px;gap:8px}
+.mark{width:32px;height:32px;font-size:14px}
+}
 
-        .contact-info a:hover {
-            color: #f4d35e;
-        }
 
-    </style>
+
+/* Contact layout and keyboard navigation */
+main.wrap{max-width:1080px;padding-block:clamp(32px,6vh,78px)}
+
+.email-card{justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at top right,#244e85aa,transparent 73%),linear-gradient(150deg,#132b49f5,#091528fa)}
+
+.email-card .actions{margin-top:10px}
+
+.email-card .channel{margin-bottom:32px}
+
+.email-card p{max-width:42ch}
+
+.card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+.chip{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px}
+
+.chip:hover,.chip:focus-visible{border-color:var(--accent);background:#254670;color:white}
+
+.status{min-height:24px}
+
+.status:empty{min-height:24px;margin-top:10px}
+
+.postal-address{text-transform:capitalize;letter-spacing:.02em}
+
+@media(max-width:930px){.nav{gap:12px}
+.nav-links{gap:10px}
+.nav-links a{font-size:13px}
+.topics{flex-direction:column;align-items:start;gap:12px}
+}
+
+@media(max-width:760px){body{background-attachment:scroll}
+.nav-links{max-height:calc(100dvh - 64px);overflow:auto}
+.email-card .channel{margin-bottom:18px}
+.actions .btn{min-height:46px}
+.chip{width:100%;justify-content:space-between}
+.chips{width:100%}
+}
+
+@media(max-width:350px){.brand{white-space:normal}
+.mark{flex-shrink:0}
+}
+
+
+html{scroll-padding-top:95px}
+main.wrap{max-width:1100px}
+.hero,.pair,.work{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{grid-template-columns:1.45fr 1fr;align-items:center;padding-block:32px 52px}
+.hero h1{font-size:clamp(46px,6.4vw,82px)}
+.hero p{max-width:56ch;font-size:17px;color:var(--muted)}
+.hero .actions{margin-top:24px}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.04em;line-height:1.17;margin:0 0 22px}
+h3{margin:0 0 8px;line-height:1.35;letter-spacing:-.02em;font-size:19px}
+.block{margin-bottom:56px}
+.card p:last-child{margin-bottom:0}
+.card a:not(.btn),.block>a{color:var(--accent);font-weight:600}
+.card a:hover,.block>a:hover{text-decoration:underline}
+.bio{background:linear-gradient(145deg,#193863ef,#0b1729f5);border-color:#81b6ff44}
+.bio strong{font-size:22px;line-height:1.35;display:block;letter-spacing:-.03em;margin:14px 0}
+.bio small{display:block;color:#b2c2d9;margin-top:6px}
+hr{border:0;border-top:1px solid #ffffff24;margin:22px 0}
+.work{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.work article{padding:21px}
+.work h3{font-size:17px}
+.work p{font-size:14px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.jump a{border-radius:24px;padding:9px 16px;background:#122440;border:1px solid #315079;color:#d7e9ff;font-size:14px}
+.jump a:hover{background:#234674}
+details{padding:18px 0;border-bottom:1px solid #ffffff20}
+details:last-child{border:0}
+summary{cursor:pointer;font-weight:650;font-size:17px}
+summary::marker{color:var(--accent)}
+details p{padding-top:12px}
+summary:focus-visible{outline:2px solid var(--accent)}
+#contact a{overflow-wrap:anywhere}
+@media(max-width:900px){.work{grid-template-columns:1fr 1fr}.nav-links{gap:8px}}
+@media(max-width:760px){.hero,.pair,.work{grid-template-columns:1fr}.hero{padding:0 0 24px}.jump{margin-bottom:34px}.block{margin-bottom:40px}.hero p{font-size:16px}}
+</style>
 </head>
-
 <body>
-    <div class="container">
-        <h1>Hello World!</h1>
-        <p>I'm Htet Paing Aung, an Electronics Engineer passionate about Computer Vision, Embedded Systems, Machine Learning, and Robotics. I am pursuing my BEng in Electronic and Electrical Engineering (Artificial Intelligence) at Brunel University London. My academic journey has equipped me with a solid foundation in microcontroller principles, digital systems design, and communication systems.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a>
+<a href="../index.html#projects">Projects</a>
+<a href="./about.html" aria-current="page">About Me</a>
+<a href="../index.html#journey">Journey</a>
+<a href="./certs.html">Certificates</a>
+<a href="./contact.html">Contact</a>
+</nav>
+</div>
+</header>
+<main class="wrap" id="main">
+<section class="hero">
+<div><div class="eyebrow">Htet Paing Aung · About me</div>
+<h1>Hello, I’m <span>Leon.</span></h1>
+<p>I’m an AI and embedded systems engineer, an independent AI researcher and a PhD student in Computer Engineering at Brunel University of London.</p>
+<p>I like working with signals. I’ve tuned beats as a producer, collected weather readings on a Raspberry Pi and trained models to classify ECG recordings. Each project has given me a different way to ask what a pattern can tell us.</p>
+<div class="actions"><a class="btn primary" href="#projects">See my projects ↓</a><a class="btn" href="./contact.html">Get in touch ↗</a></div></div>
+<aside class="card bio"><div class="eyebrow">My research</div>
+<strong>How can AI learn efficiently and explain its decisions?</strong>
+<p>I explore recursive language models, retrieval-augmented generation, evolutionary optimisation and alternatives to backpropagation.</p>
+<hr><h3>Why I care</h3><p>I want to make AI safer, more sustainable and accessible, and help reduce the risks that advanced AI could pose to people.</p></aside>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#journey">My journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certs">Certifications</a><a href="#music">Music &amp; languages</a><a href="#contact">Contact</a></nav>
+<section class="block" id="journey"><h2>My journey</h2><div class="pair">
+<article class="card"><h3>Education</h3>
+<p><b>Brunel University of London · 2026–present</b><br>PhD student in Computer Engineering, with a research interest in AI safety.</p>
+<p><b>Brunel University of London · 2024–2026</b><br>BEng in Electrical and Electronic Engineering (Artificial Intelligence), Upper Second-Class Honours (2:1). I studied microcontrollers, digital design and communications.</p>
+<p><b>University of Gloucestershire · 2022–2023</b><br>First-year BEng studies in Electrical and Electronic Engineering.</p></article>
+<article class="card"><h3>Professional experience</h3>
+<p><b>AI &amp; Embedded Systems Engineer · 2026–present</b><br>I work remotely with Cotswold Cleantech Energy on embedded systems, APIs and connected energy devices as a freelance engineer.</p>
+<p><b>Engineering Manager · 2019–2021</b><br>At Ngwe Kyal Phyu Noodle in Myanmar, I managed machinery maintenance, quality control and staff performance reviews. I inspected motors and production equipment and diagnosed electrical and mechanical faults.</p>
+<p><b>Music Producer · 2019–2020</b><br>I also produced beats independently in Myanmar.</p></article>
+</div></section>
+<section class="block" id="skills"><h2>Professional skills</h2><div class="card">
+<details open><summary>Programming, machine learning and data</summary><p>I use object-oriented Python for computer vision, data engineering and machine learning. My toolkit includes OpenCV, PyTorch, TensorFlow, NumPy, pandas, Seaborn, SQLite and Tkinter. I also work with C++, MATLAB, HTML, CSS, JavaScript and Git.</p></details>
+<details><summary>Embedded systems, robotics and digital design</summary><p>I build real-time Arduino and Raspberry Pi projects using Arduino C++, program PIC microcontrollers in assembly and design FPGA logic in Verilog HDL and VHDL. My interests include robotics, microprocessors and edge AI.</p></details>
+<details><summary>Electronics, testing and telecommunications</summary><p>I simulate circuits in Tinkercad and NI Multisim and validate prototypes with oscilloscopes, multimeters and waveform generators. I’ve studied analogue modulation, including FM, antenna propagation and signal reflections caused by load mismatches.</p></details>
+<details><summary>Networking, cloud and cybersecurity</summary><p>I use Linux, Cisco networking, MQTT, WebSockets, FastAPI, Docker and AWS. In my own security labs, I explore defensive testing with a custom Kali Linux distribution from zSecurity, wireless interfaces and Flipper Zero.</p></details>
+<details><summary>Industrial maintenance and management</summary><p>I’ve developed maintenance schedules and inspection procedures for factory machinery, troubleshot motors and mechanical systems, and managed quality checks.</p></details></div></section>
+<section class="block" id="projects"><h2>Projects and experiments</h2><div class="work">
+<article class="card"><h3>ECG classification</h3><p>I compared machine learning models for five-class ECG classification using the PTB-XL dataset.</p></article>
+<article class="card"><h3>Language model fine-tuning</h3><p>I fine-tuned DistilGPT2 on a question-and-answer dataset from Kaggle.</p></article>
+<article class="card"><h3>Chest X-ray analysis</h3><p>I trained and deployed a convolutional neural network to explore patterns in chest X-rays.</p></article>
+<article class="card"><h3>Computer vision and ML</h3><p>I’ve built more than 15 machine learning projects using PyTorch, TensorFlow and OpenCV.</p></article>
+<article class="card"><h3>FPGA and digital logic</h3><p>I used Verilog and VHDL to design digital circuits and explored applications for microcontrollers and microprocessors.</p></article>
+<article class="card"><h3>IoT weather station</h3><p>I built an award-winning weather station with remote access to sensor readings and showcased it at university.</p></article>
+<article class="card"><h3>Smart bin</h3><p>I programmed an Arduino-powered bin with power-saving modes.</p></article>
+<article class="card"><h3>Home security</h3><p>I connected an Arduino and a Raspberry Pi to Telegram for remote control.</p></article>
+<article class="card"><h3>Motion-based power saver</h3><p>I combined a PIR motion sensor with a relay to control power based on movement.</p></article>
+<article class="card"><h3>Real-time IoT</h3><p>I used MQTT and socket programming to exchange live data between devices.</p></article>
+<article class="card"><h3>Clothing management software</h3><p>I developed a Python application that reads and updates records in a live SQL database.</p></article>
+<article class="card"><h3>Web security lab</h3><p>I studied HTTPS and HSTS in a controlled Kali Linux lab to understand common configuration issues.</p></article></div><div class="actions"><a class="btn primary" href="../index.html#projects">Browse portfolio</a><a class="btn" href="https://github.com/leoxxx00" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
+<section class="block pair">
+<article class="card" id="certs"><h2>Certifications</h2><p>My training includes Python for Data Science, Practical C++ Basics, Cisco networking, IoT, Raspberry Pi and Arduino applications. I’ve also completed a course on NLP and automation with DeepSeek.</p><a href="./certs.html">View certificates →</a></article>
+<article id="music" class="card"><h2>Beyond engineering</h2><p>Making beats taught me to listen for subtle changes in timing and tone. I still draw on that experience when I work with signal processing.</p><a href="https://on.soundcloud.com/MAAA3aLT4crpXudW6" target="_blank" rel="noopener noreferrer">Listen on SoundCloud ↗</a><hr><h3>Languages</h3><p>I speak English and Burmese and am working on my Chinese.</p></article>
+</section>
+<section class="block card bio" id="contact"><h2>Let’s connect</h2><p>Have a research question, a prototype in progress or an idea for a collaboration?</p><div class="actions"><a class="btn primary" href="mailto:resberrypi@gmail.com">resberrypi@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/htet-paing-aung-575468282" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></section>
+</main><footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><nav aria-label="Footer navigation">
+<a href="../index.html">Home</a>
+<a href="./about.html">About Me</a>
+<a href="mailto:resberrypi@gmail.com">Contact Me</a>
+<a href="./certs.html">Certificates</a>
+<a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
+<script>
+  // Dismiss the mobile menu when clicking outside it.
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.nav')) {
+      document.getElementById('navlinks').classList.remove('open');
+      document.querySelector('.menu').setAttribute('aria-expanded','false');
+    }
+  });
 
-        <div class="section">
-            <h2>Professional Skills</h2>
-            <p>I am fluent in Object-Oriented Programming (OOP) with Python and have extensive experience in various applications such as computer vision, machine learning, and data engineering. My technical toolkit includes frameworks like Seaborn, OpenCV, SQLite, Pandas, NumPy, Tkinter, TensorFlow, and PyTorch. Additionally, I am proficient in Arduino C++ for building diverse projects, from intelligent bins to home security systems. Experimenting with basic Ethical Hacking equips me with potential digital breaching techniques and possible defence measures for cyber attacks.</p>
-            <ul>
-                <li>+ Linux command line, Cisco networking, and essential cybersecurity.</li>
-                <li>+ Real-time microcontroller projects with Arduino and Raspberry Pi.</li>
-                <li>+ Verilog code for FPGA programming.</li>
-                <li>+ Assembly programming for PIC microcontrollers.</li>
-                <li>+ Simulating complex electronic circuits.</li>
-                <li>+ Programming and coding in various languages.</li>
-                <li>+ Ethical hacking with custom kali linux form z security, wireless interfaces and devices such as Flipper Zero.</li>
-                <li>+ Analogue and frequency modulations for antennas, propagations, load reflections, and telecommunications.</li>
-                <li>+ Microcontrollers and microprocessors with IOT and remote web socket applications.</li>
-                <li>+ Industry maintenance motors and mechanical maintenance.</li>
-                <li>+ Fluent in Python, Verilog HDL, VHDL, C++, HTML, CSS, JavaScript, Matlab, Git and Assembly.</li>
-                <li>+ Electronic circuit simulation tools like Tinker Card and NI Multisim.</li>
-                <li>+ Test, implement and validate circuit designs using oscilloscopes, multimeters, and wave generators.</li>
-                <li>+ Manage, Maintain, Inspect and develop systems as an engineering manager at NKP noodle factory.</li>
-            </ul>
-        </div>
-        
-        <div class="section">
-            <h2>Professional Experience</h2>
-            <p>As an Engineering Manager at Ngwe Kyal Phyu Noodle in Mandalay, I developed and managed machine maintenance, quality control, and worker performance evaluation systems. My role involved inspecting and troubleshooting mechanical and electrical machines, ensuring smooth operations and high-quality product output.</p>
-        </div>
-
-        <div class="section">
-            <h2>Projects</h2>
-            <ul>
-                <li>+ Fine tune DistillGPT a open source LLM from open AI for general Q and A datas from keggle</li>
-                <li>+ Deploy and train Convolution neural net for Lungs Xray analysis</li>
-                <li>+ Explore https, hsts and related venluarity assessments through ethical hacking with kali linux</li>
-                <li>+ Verilog and VHDL for Digital system design, embedded systems, mocrocontroller and microprocessors applications</li>
-                <li>+ Clothing Management Software: Developed using Python with live SQL database interaction.</li>
-                <li>+ Smart Bin: An Arduino-powered project with advanced power-saving options.</li>
-                <li>+ Home Security System: Controlled via a Telegram app, integrating Arduino and Raspberry Pi.</li>
-                <li>+ Machine Learning Projects: Over 15 projects utilizing PyTorch, TensorFlow, and OpenCV.</li>
-                <li>+ Power Saver Circuit: Designed using a relay control system with a PIR motion sensor.</li>
-                <li>+ IOT Projects: Developed real-time interaction systems with MQTT protocols and socket programming.</li>
-                <li>+ Weather Station: An award-winning IOT weather station project with remote data interfacing.</li>
-            </ul>
-            <p>For detailed descriptions and code repositories, you can visit my <a href="https://github.com/leoxxx00" target="_blank">GitHub</a>.</p>
-        </div>
-
-        <div class="section">
-            <h2>Certifications</h2>
-            <p>I have completed several certifications to enhance my skills, including Python for Data Science, Practical C++ Basics, and various Cisco networking courses. My certifications also cover practical Raspberry Pi and Arduino applications, ensuring a well-rounded technical proficiency.</p>
-        </div>
-
-        <div class="section">
-            <h2>Hobbies</h2>
-            <p>Outside of engineering, I have a background in music production. As a retired beat producer, I have honed audio tuning, sound pattern recognition, and signal processing skills. You can explore my musical projects on my <a href="https://on.soundcloud.com/MAAA3aLT4crpXudW6" target="_blank">SoundCloud</a>.</p>
-        </div>
-
-        <div class="section">
-            <h2>Languages</h2>
-            <p>I am proficient in English and Burmese, but I need to improve in Chinese.</p>
-        </div>
-
-        <div class="section contact-info">
-            <h2>Contact</h2>
-            <p>Feel free to connect with me on <a href="https://www.linkedin.com/in/htet-paing-aung-575468282" target="_blank">LinkedIn</a> or email me at <a href="mailto:resberrypi@gmail.com">resberrypi@gmail.com</a>. Let's collaborate and create innovative solutions together!</p>
-        </div>
-    </div>
+(()=>{
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
+})();
+</script>
 </body>
-
 </html>
