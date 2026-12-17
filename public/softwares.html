@@ -1,98 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GUI software projects</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
-        body {
-            font-family: 'Roboto Mono', monospace;
-            background-color: #1e1e1e;
-            background-image: url('https://media.licdn.com/dms/image/D4D12AQEZEyuFED1OeQ/article-cover_image-shrink_720_1280/0/1702618629594?e=2147483647&v=beta&t=SlTae3MbjICyUGX_xbq8kaMk27RZrtDke0_Kbr2UtGA');
-            color: #f4e2d8;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 900px;
-            margin: 20px;
-            padding: 20px;
-            background-color: rgba(34, 34, 34, 0.95);
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(255, 105, 0, 0.3), 0 6px 50px rgba(255, 69, 0, 0.4);
-            border: 1px solid #ff4500;
-        }
-        h1, h2 {
-            color: #ffcc80;
-            text-align: center;
-            text-shadow: 0 0 10px #ff4500, 0 0 20px #ff8c00;
-        }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-        }
-        .project-section {
-            margin-bottom: 20px;
-            padding: 20px;
-            border: 1px solid #ff4500;
-            border-radius: 10px;
-            background-color: #2e2e2e;
-            background-image: url('https://www.transparenttextures.com/patterns/noise-pattern-with-subtle-crosslines.png');
-            background-size: contain;
-        }
-        .project-section h2 {
-            text-shadow: 0 0 8px #ff8c00, 0 0 10px #ff4500;
-        }
-        .project-section p {
-            color: #f4e2d8;
-        }
-        a {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            color: #1e1e1e;
-            background-color: #ff4500;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 10px #ff8c00, 0 0 20px #ff4500;
-        }
-        a:hover {
-            background-color: #ff8c00;
-            box-shadow: 0 0 20px #ff8c00, 0 0 30px #ff4500;
-            transform: translateY(-3px);
-        }
-        .project-section:hover {
-            box-shadow: 0 0 20px #ff8c00, 0 0 30px #ff4500;
-            transform: scale(1.02);
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>GUI Software Developments</h1>
-        
-        <div class="project-section">
-            <h2>Project: Clothing management software(Name-S.I.E.R.R.A) powered by Python and SQL database. 💻⌨️🎽👚👕</h2>
-            <p>
-                Special Features: Able to export Excel files for sale accounting, generate invoices with QR codes, use a payment fraud detection system, and manage effectively by user type (admin, staff, and customer).
-__________________________________________
-Usage: Clothing business management, Inventory management, Smart clothing business management and data tracking.
-__________________________________________
-Potential improvements: Software can be updated to track, learn, and predict the data generated using machine learning libraries to create AI models. Implementing The Computer vision with deep learning (Py torch, Tensorflow, etc...) and an image analyzing system will enable the software to record and manage inventory and customer profiles without staff involvement. Also, using text-to-speech and NLP will enable customers with various language backgrounds to interact smoothly. Cloud services like Azure, AWS and Google Cloud will make the software more efficient and reliable in managing data online. 🧠 💻 
-__________________________________________
-GitHub links- https://lnkd.in/egMZ-Ws2
-            </p>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_project-clothing-management-softwarename-sierra-activity-7082372943355203584-Y5Qs?utm_source=share&utm_medium=member_desktop" target="_blank">Click Here to Watch</a>
-        </div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<title>GUI Software Projects · S.I.E.R.R.A | Htet Paing Aung</title>
+<meta name="description" content="Htet Paing Aung’s Python and SQL clothing management application for inventory, sales reporting and QR invoices.">
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
 
-     
-    </div>
-</body>
-</html>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#07172c}
+.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}
+.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}
+.skip:focus{top:8px}
+
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
+
+main{flex:1;padding:69px 0 76px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}
+h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}
+h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}
+.link:hover{text-decoration:underline}
+.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a:hover{color:var(--accent)}
+
+
+main.wrap{max-width:1100px;padding-block:44px 72px}
+.hero{padding:32px 0 42px;position:relative}
+.hero p{color:var(--muted);max-width:55ch;font-size:18px}
+@media(max-width:940px){.wrap{width:calc(100% - 42px)}.nav-links{gap:10px}.layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:820px){.hero,.layout{grid-template-columns:1fr;gap:20px}.hero{margin-bottom:30px}aside{position:static}.menu{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#09162a;padding:18px;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:9px}.nav{gap:10px}.brand{font-size:14px}.card,.scope{padding:19px}.btn{padding:10px 14px}main.wrap{padding-top:25px}.meter{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:54px 0}
+body:before{content:"";position:absolute;inset:0 0 auto;height:530px;pointer-events:none;background:url("https://media.licdn.com/dms/image/D4D12AQEZEyuFED1OeQ/article-cover_image-shrink_720_1280/0/1702618629594?e=2147483647&v=beta&t=SlTae3MbjICyUGX_xbq8kaMk27RZrtDke0_Kbr2UtGA") center/cover;opacity:.09;mask-image:linear-gradient(black,transparent)}
+.hero h1{font-size:clamp(39px,6vw,74px);letter-spacing:-.055em}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.18}
+h3{font-size:19px;margin:0 0 8px;letter-spacing:-.02em}
+.hero h2{font-size:23px;margin:16px 0}
+.hero p{font-size:16px;margin-bottom:24px}
+.board{background:linear-gradient(140deg,#173761f5,#0b182dfc),url("https://www.transparenttextures.com/patterns/noise-pattern-with-subtle-crosslines.png");border:1px solid #47729b;border-radius:22px;padding:22px;box-shadow:0 24px 50px #0003;min-width:0}
+.top,.total{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.top small{color:var(--muted)}
+.switch{display:flex;background:#071529;border-radius:12px;padding:4px;margin:18px 0}
+.switch button{flex:1;color:var(--muted);border:0;background:none;padding:10px;border-radius:9px;font-size:14px}
+.switch button[aria-pressed=true]{background:#244f80;color:white}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 0;border-bottom:1px solid #ffffff1c}
+th:first-child,td:first-child{text-align:left}
+th{color:#abc8e9;font-weight:500}
+.total{margin-top:17px;color:#bdd5ee;font-size:14px}
+.total strong{font-size:23px;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card p{margin:0}
+.card{padding:23px}
+.road{margin:54px 0}
+.road h2{margin-bottom:12px}
+.road p{color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:650}
+summary::marker{color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:820px){.hero,.grid{grid-template-columns:1fr;gap:20px}.hero{padding:20px 0}.wrap{width:calc(100% - 36px)}.board{padding:16px}.actions .btn{padding:10px 14px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a>
+<a href="../index.html#projects" aria-current="page">Projects</a>
+<a href="./about.html">About Me</a>
+<a href="../index.html#journey">Journey</a>
+<a href="./certs.html">Certificates</a>
+<a href="./contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+
+<main class="wrap" id="main">
+<a class="back" href="../index.html#projects">← All project categories</a>
+<section class="hero">
+<div><div class="eyebrow">GUI software · Python &amp; SQL</div>
+<h1>S.I.E.R.R.A<span>.</span></h1>
+<h2>Clothing management software</h2>
+<p>I built S.I.E.R.R.A to help clothing retailers track stock, record sales and issue invoices from one desktop application. Python powers the interface, and a SQL database stores the business records.</p>
+<div class="actions">
+<a class="btn primary" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_project-clothing-management-softwarename-sierra-activity-7082372943355203584-Y5Qs?utm_source=share&amp;utm_medium=member_desktop" target="_blank" rel="noopener noreferrer">Watch on LinkedIn ↗</a>
+<a class="btn" href="https://lnkd.in/egMZ-Ws2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></div>
+<div class="board">
+<div class="top"><strong>Retail dashboard</strong><small>Concept preview · Sample data</small></div>
+<div class="switch" role="group" aria-label="Choose dashboard view" hidden>
+<button aria-pressed="true" aria-controls="stock">Inventory</button>
+<button aria-pressed="false" aria-controls="sales">Sales</button></div>
+<div id="stock"><table aria-label="Sample inventory"><thead><tr><th>Item</th><th>In stock</th><th>Unit price</th></tr></thead><tbody>
+<tr><td>Cotton tee</td><td>24</td><td>£18.00</td></tr>
+<tr><td>Denim jacket</td><td>8</td><td>£65.00</td></tr>
+<tr><td>Hoodie</td><td>15</td><td>£42.00</td></tr>
+</tbody></table><div class="total">Units in stock <strong>47</strong></div></div>
+<div id="sales" hidden><table aria-label="Sample sales"><thead><tr><th>Item</th><th>Sold</th><th>Revenue</th></tr></thead><tbody>
+<tr><td>Cotton tee</td><td>4</td><td>£72.00</td></tr>
+<tr><td>Denim jacket</td><td>1</td><td>£65.00</td></tr>
+<tr><td>Hoodie</td><td>2</td><td>£84.00</td></tr>
+</tbody></table><div class="total">Total sales <strong>£221.00</strong></div></div>
+</div></section>
+<section><h2>What I built</h2><div class="grid">
+<article class="card"><h3>Inventory and sales</h3><p>Track clothing stock and sales records, then export sales data to Excel for accounting.</p></article>
+<article class="card"><h3>QR code invoices</h3><p>Generate an invoice with a QR code for each sale.</p></article>
+<article class="card"><h3>Payment checks</h3><p>The payment workflow includes fraud detection to flag potentially suspicious transactions.</p></article>
+<article class="card"><h3>Role-based access</h3><p>Manage access separately for administrators, staff and customers.</p></article>
+</div></section>
+<section class="road"><h2>Ideas for the next version</h2>
+<p>These are improvements I’d like to explore in future releases.</p>
+<details><summary>Demand forecasting</summary><p>Train a model on historical sales to predict demand and help retailers plan when to reorder stock.</p></details>
+<details><summary>Computer vision for stock management</summary><p>Explore PyTorch or TensorFlow for recognising garments in photos and reducing manual inventory entry. For customer profiles, I’d explore optional image uploads with the customer’s consent.</p></details>
+<details><summary>Multilingual support</summary><p>Combine natural language processing and text-to-speech so customers can ask questions and hear responses in their preferred language.</p></details>
+<details><summary>Cloud deployment</summary><p>Compare Azure, AWS and Google Cloud for remote access, database backups and recovery.</p></details>
+</section></main><footer class="footer"><div class="wrap"><div>© 2025 Htet Paing Aung · All rights reserved.</div><nav aria-label="Footer navigation">
+<a href="../index.html">Home</a>
+<a href="./about.html">About Me</a>
+<a href="mailto:resberrypi@gmail.com">Contact Me</a>
+<a href="./certs.html">Certificates</a>
+<a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
+
+<script>
+const chooser = document.querySelector('.switch');
+const views = chooser.querySelectorAll('button');
+chooser.hidden = false;
+views.forEach(button => button.addEventListener('click', () => {
+  views.forEach(item => {
+    const active = item === button;
+    item.setAttribute('aria-pressed', String(active));
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+  });
+}));
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
+
+</script></body></html>
