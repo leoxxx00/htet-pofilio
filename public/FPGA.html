@@ -1,186 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practical FPGA Programming with Xilinx Vivado on BASYS 3</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<title>Practical FPGA Programming with Xilinx Vivado on Basys 3 | Htet Paing Aung</title>
+<meta name="description" content="Follow Leon’s three practical FPGA lessons on Vivado setup, XDC constraints and behavioural HDL with the Basys 3 board.">
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700&display=swap');
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#07172c}
+.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}
+.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}
+.skip:focus{top:8px}
 
-        body {
-            font-family: 'Roboto Mono', monospace;
-            margin: 0;
-            padding: 0;
-            background: radial-gradient(circle at top, #0f1a13 0%, #050805 80%);
-            color: #7fffd4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
 
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
+main{flex:1;padding:69px 0 76px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}
+h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}
+h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
-        .container {
-            width: 90%;
-            max-width: 800px;
-            padding: 25px;
-            background: rgba(5, 15, 10, 0.85);
-            border-radius: 16px;
-            border: 1px solid #00ffa6;
-            box-shadow: 0 0 25px rgba(0, 255, 170, 0.25);
-            animation: fadeIn 1s ease-out;
-            backdrop-filter: blur(4px);
-        }
+.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}
+.link:hover{text-decoration:underline}
+.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a:hover{color:var(--accent)}
 
-        h1 {
-            text-align: center;
-            font-size: 2.3rem;
-            color: #00ffa6;
-            text-shadow: 0 0 12px #00ffa6;
-            margin-bottom: 35px;
-        }
-
-        .project-section {
-            background: #0f2017;
-            border: 1px solid #00ffa6;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 0 15px rgba(0, 255, 170, 0.25);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            animation: fadeIn 1.2s ease-out;
-        }
-
-        .project-section:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 28px #00ffa6;
-        }
-
-        .project-section h2 {
-            color: #7fffd4;
-            text-shadow: 0 0 8px #00ffa6;
-            margin-bottom: 10px;
-            font-size: 1.7rem;
-        }
-
-        .project-section p, ul, li {
-            color: #c8fff1;
-            line-height: 1.6;
-        }
-
-        ul {
-            padding-left: 20px;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 18px;
-            padding: 10px 18px;
-            background: #00ffa6;
-            color: #00251a;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 8px;
-            box-shadow: 0 0 12px #00ffa6;
-            transition: 0.3s ease;
-        }
-
-        a:hover {
-            background: #00d4ff;
-            box-shadow: 0 0 18px #00d4ff;
-            transform: scale(1.07);
-        }
-
-        .circuit-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('https://www.transparenttextures.com/patterns/circuit-board.png');
-            opacity: 0.06;
-            pointer-events: none;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="circuit-bg"></div>
-
-<div class="container">
-    <h1> 1. Getting Started with FPGA</h1>
-
-    <div class="project-section">
-        <h2>Introduction</h2>
-
-        <p>Here are the essential steps and notes to begin programming FPGAs using Xilinx Vivado on the BASYS 3 board.</p>
-
-        <h2>Important Notes</h2>
-        <ul>
-            <li>Know your FPGA chip and exact model number.</li>
-            <li>Understand the purpose of jumper settings.</li>
-            <li>Use a proper data-transfer USB cable (not a charging-only cable).</li>
-        </ul>
-
-        <h2>Steps to Program an FPGA</h2>
-        <ol>
-            <li>Create a new Vivado project.</li>
-            <li>Select the correct FPGA chip/model (e.g., Artix-7 XC7A35T-1CPG236C).</li>
-            <li>Use consistent naming for your top module.</li>
-            <li>Add your design source files (VHDL or Verilog).</li>
-            <li>Create or add your constraints file (XDC) for pins.</li>
-            <li>Run Synthesis.</li>
-            <li>Run Implementation.</li>
-            <li>Generate Bitstream.</li>
-            <li>Open Hardware Manager → Open Target → Auto-connect.</li>
-            <li>Program Device with the generated bitstream.</li>
-        </ol>
-
-        <a href="https://github.com/leoxxx00/Getting-started-with-FPGA-with-veriolg-and-Xilinx-vivid" target="_blank">View Codes</a>
-        <a href="https://youtu.be/tLP1IkkSDHE" target="_blank">Watch Video</a>
+html{scroll-padding-top:92px}
+body:before{content:"";position:absolute;inset:0 0 auto;height:540px;background:url("https://www.transparenttextures.com/patterns/circuit-board.png");opacity:.08;pointer-events:none;mask-image:linear-gradient(black,transparent)}
+main.wrap{max-width:1100px;padding-block:50px 72px}
+.hero,.layout{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:42px}
+.hero{margin:12px 0 58px}
+h1{font-size:clamp(42px,5.7vw,76px)}
+.hero p,li{color:var(--muted)}
+.scope{background:linear-gradient(150deg,#122e54,#081528);border:1px solid #43618d;padding:22px;border-radius:22px;box-shadow:0 20px 55px #0003}
+.scope strong,.meter{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scope small,.meter{color:var(--accent);font:13px ui-monospace,monospace}
+.trace{display:flex;align-items:center;gap:12px;margin:25px 0;font:13px ui-monospace,monospace}
+.trace span{width:44px}
+.wave{flex:1;height:38px;background:linear-gradient(90deg,currentColor 2px,transparent 2px) 0 0/50% 100%,linear-gradient(currentColor,currentColor) left top/50% 2px no-repeat,linear-gradient(currentColor,currentColor) right bottom/50% 2px no-repeat;color:#8dd5ff}
+.train{display:flex;flex:1}
+.train.slow .wave{color:#b9adff}
+.layout{grid-template-columns:245px minmax(0,1fr);align-items:start;gap:26px}
+aside{position:sticky;top:95px}
+aside a{display:block;padding:12px 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:15px}
+aside a:hover,aside a.active{color:var(--accent)}
+article{margin-bottom:24px}
+h2{font-size:clamp(25px,3vw,35px);line-height:1.15;letter-spacing:-.04em;margin:12px 0 18px}
+h3{margin:22px 0 10px;font-size:17px}
+ul,ol{padding-left:22px}
+li{margin:9px 0}
+li::marker,code{color:var(--accent)}
+label{display:flex;align-items:start;gap:12px;padding:9px 5px;cursor:pointer}
+input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:4px}
+label:has(:checked){color:#a8d6ff}
+progress{display:block;width:100%;height:9px;accent-color:var(--accent);margin:12px 0}
+.meter button{background:none;border:0;color:var(--accent);padding:8px;font:inherit}
+.actions{margin-top:25px}
+@media(max-width:940px){.wrap{width:calc(100% - 42px)}.nav-links{gap:10px}.layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:820px){.hero,.layout{grid-template-columns:1fr;gap:20px}.hero{margin-bottom:30px}aside{position:static}.menu{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#09162a;padding:18px;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:9px}.nav{gap:10px}.brand{font-size:14px}.card,.scope{padding:19px}.btn{padding:10px 14px}main.wrap{padding-top:25px}.meter{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a>
+<a href="../index.html#projects" aria-current="page">Projects</a>
+<a href="./about.html">About Me</a>
+<a href="../index.html#journey">Journey</a>
+<a href="./certs.html">Certificates</a>
+<a href="./contact.html">Contact</a>
+</nav>
 </div>
-<div class="container">
-    <h1> 2. Role of constrain file FPGA</h1>
+</header>
 
-    <div class="project-section">
+<main class="wrap" id="main">
+<a class="back" href="../index.html#projects">← All project categories</a>
+<div class="hero">
+<div><div class="eyebrow">Digital design · Basys 3</div>
+<h1>Practical FPGA<br><span>programming.</span></h1>
+<p>In these three videos, I walk through programming a Basys 3 board in Xilinx Vivado, connecting HDL ports to physical pins and using counters to control timing.</p>
+<a class="btn primary" href="#setup">Start the first lesson ↓</a></div>
+<div class="scope" role="img" aria-label="Illustration of a clock and a counter output at one quarter of the clock frequency">
+<strong>Clock division <small>÷ 4</small></strong><div class="trace"><span>CLK</span><div class="train "><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="wave"></i></div></div><div class="trace"><span>Q[1]</span><div class="train slow"><i class="wave"></i><i class="wave"></i></div></div><small>Binary counter · illustrative timing diagram</small></div></div>
+<div class="layout"><aside><nav aria-label="Lesson index"><div class="eyebrow">Lessons</div>
+<a href="#setup">1. Getting started</a><a href="#pins">2. XDC constraints</a><a href="#logic">3. Behavioural HDL</a></nav></aside><div>
+<article id="setup" class="card"><div class="eyebrow">Lesson 1 · Vivado</div><h2>Getting started with FPGA</h2>
+<p>Before opening Vivado, check the board and its documentation.</p>
+<ul><li>Confirm the exact FPGA part number on your board.</li><li>Check what each jumper controls, including power and programming mode.</li><li>Use a USB cable that supports data transfer. A charging-only cable cannot connect Vivado to the board.</li></ul>
+<h3>Programming checklist</h3>
+<div class="meter"><output id="count" aria-live="polite">0 of 10 complete</output><button type="button" id="reset">Reset checklist</button></div>
+<progress id="progress" max="10" value="0" aria-label="Programming progress"></progress>
+<ol><li><label><input type="checkbox">Create a new Vivado project.</label></li>
+<li><label><input type="checkbox">Select the matching device. For the Basys 3, check for the Artix-7 XC7A35T-1CPG236C.</label></li>
+<li><label><input type="checkbox">Choose a consistent name for the top-level module or entity.</label></li>
+<li><label><input type="checkbox">Add your Verilog or VHDL sources and confirm the top-level design.</label></li>
+<li><label><input type="checkbox">Add the XDC file and map the ports to the intended board pins.</label></li>
+<li><label><input type="checkbox">Run synthesis and review the messages.</label></li>
+<li><label><input type="checkbox">Run implementation and check the timing report.</label></li>
+<li><label><input type="checkbox">Generate the bitstream.</label></li>
+<li><label><input type="checkbox">Open Hardware Manager → Open Target → Auto Connect.</label></li>
+<li><label><input type="checkbox">Select Program Device and load the generated bitstream.</label></li>
+</ol><div class="actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://youtu.be/tLP1IkkSDHE">Watch video ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/leoxxx00/Getting-started-with-FPGA-with-veriolg-and-Xilinx-vivid">View code ↗</a></div></article>
+<article class="card" id="pins"><div class="eyebrow">Lesson 2 · Board connections</div><h2>What does the constraints file do?</h2>
+<p>The HDL describes how the circuit behaves. The Xilinx Design Constraints (XDC) file tells Vivado how that design connects to the board and what timing requirements it must meet.</p>
+<ul><li>Map each external port to the correct package pin and specify its I/O standard.</li><li>Match the port names and bus indices in the XDC to the top-level HDL exactly.</li><li>For example, if your design drives <code>led[0]</code>, check that the matching XDC entry selects the LED you intend to light.</li></ul><div class="actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://youtu.be/iHvEDrqVeVw">Watch video ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/leoxxx00/Getting-started-with-FPGA-with-veriolg-and-Xilinx-vivid">View code ↗</a></div></article>
+<article class="card" id="logic"><div class="eyebrow">Lesson 3 · Timing</div><h2>Behavioural HDL and counters</h2>
+<p>Behavioural HDL describes what a circuit does. Combinational logic responds to inputs, while clocked logic updates stored values on a clock edge.</p>
+<ul><li>Use matching file and module or entity names to keep your project easy to navigate. Check which design Vivado uses as the top level.</li><li>In a binary counter that increments every clock cycle, bit 0 toggles on every rising edge. Bit 1 completes a full cycle every four clock periods, as shown above.</li><li>For slower updates in the same clock domain, use a counter to generate a clock-enable pulse.</li></ul><div class="actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://youtu.be/M1VJ2jc29j0">Watch video ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/leoxxx00/Getting-started-with-FPGA-with-veriolg-and-Xilinx-vivid">View code ↗</a></div></article></div></div></main><footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><nav aria-label="Footer navigation">
+<a href="../index.html">Home</a>
+<a href="./about.html">About Me</a>
+<a href="mailto:resberrypi@gmail.com">Contact Me</a>
+<a href="./certs.html">Certificates</a>
+<a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
 
-        <p>Here are the essential highlights of constrain file in FPGA</p>
+<script>
+const checks = [...document.querySelectorAll('#setup input')];
+function refresh(){
+  const done = checks.filter(box => box.checked).length;
+  document.querySelector('#progress').value = done;
+  document.querySelector('#count').textContent = done + ' of ' + checks.length + ' complete';
+}
+checks.forEach(box => box.addEventListener('change',refresh));
+document.querySelector('#reset').onclick = () => { checks.forEach(box => box.checked=false); refresh(); };
+refresh();
+function highlight(){
+  document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#setup')));
+}
+window.addEventListener('hashchange',highlight);
+highlight();
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
 
-        <h2>Important Notes</h2>
-        <ul>
-            <li>Behavioral file tell how to behave while the constrain file spicify which component to use in FPGA board</li>
-            <li>The constrain and FPGA files go hand in hand in order for project to work</li>
-            <li>The code level of constrain and behaviour should match</li>
-        </ul>
-
-
-        <a href="https://github.com/leoxxx00/Getting-started-with-FPGA-with-veriolg-and-Xilinx-vivid" target="_blank">View Codes</a>
-        <a href="https://youtu.be/iHvEDrqVeVw" target="_blank">Watch Video</a>
-    </div>
-    <div class="container">
-    <h1> 3. Behavioural code explored</h1>
-
-    <div class="project-section">
-
-        <p>Here are the essential highlights</p>
-
-        <h2>Important Notes</h2>
-        <ul>
-            <li>Programming behaviour code is all about frequency</li>
-            <li>The entity name should be match with file name</li>
-            <li>The counters reduces and mold the original clock frequency to processs futher</li>
-        </ul>
-
-
-        <a href="https://github.com/leoxxx00/Getting-started-with-FPGA-with-veriolg-and-Xilinx-vivid" target="_blank">View Codes</a>
-        <a href="https://youtu.be/M1VJ2jc29j0" target="_blank">Watch Video</a>
-    </div>
-</div>
-</body>
-</html>
+</script></body></html>
