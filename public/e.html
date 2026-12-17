@@ -1,185 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore cutting-edge AI projects by Htet, including lung X-ray analysis, ECG signal classification, object detection, and more." />
-  <meta name="keywords" content="AI, machine learning, deep learning, projects, Htet, lung X-ray, ECG, object detection, handwritten digit recognition" />
-  <meta name="author" content="Htet" />
-  <title>Electronics Projects by Htet</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<title>Electronics Projects | Htet Paing Aung</title>
+<meta name="description" content="Htet Paing Aung’s electronics lab projects in signal inversion, amplitude modulation, motor control and sensing.">
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      color: #ffffff;
-      background: linear-gradient(135deg, #1c1c1c, #292929);
-      background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      overflow-x: hidden;
-    }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#07172c}
+.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}
+.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}
+.skip:focus{top:8px}
 
-    .container {
-      max-width: 900px;
-      margin: 20px;
-      padding: 30px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      animation: fadeIn 1s ease-in-out;
-    }
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
+main{flex:1;padding:69px 0 76px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}
+h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}
+h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
-    h1 {
-      text-align: center;
-      font-size: 2.8em;
-      color: #00e6e6;
-      text-shadow: 0 0 10px #00e6e6, 0 0 20px #00ffff;
-      margin-bottom: 30px;
-    }
+.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}
+.link:hover{text-decoration:underline}
+.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a:hover{color:var(--accent)}
 
-    .project-section {
-      margin-bottom: 30px;
-      padding: 20px;
-      background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
-      border-radius: 12px;
-      border: 1px solid rgba(0, 255, 255, 0.3);
-      box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
 
-    .project-section:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 8px 20px rgba(0, 255, 255, 0.5);
-    }
+main.wrap{max-width:1100px;padding-block:44px 72px}
+.hero{padding:32px 0 42px;position:relative}
+.hero p{color:var(--muted);max-width:55ch;font-size:18px}
+body:before{content:"";position:absolute;inset:0 0 auto;height:560px;background:url("https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80") center/cover;opacity:.14;mask-image:linear-gradient(black,transparent);pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{display:flex;flex-direction:column}
+h2{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.035em;line-height:1.18;margin:12px 0}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:26px;background:linear-gradient(115deg,#163861f7,#0e1d34f5),url("https://www.transparenttextures.com/patterns/cubes.png")}
+.feature h2{font-size:clamp(31px,4vw,46px)}
+dl{margin:0;border-left:1px solid #7597c54d;padding-left:26px}
+dt{color:var(--accent);font-size:13px;font-weight:650}
+dd{margin:2px 0 12px;font-size:15px}
+dd:last-child{margin:0}
+.steps{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;color:#c9e3ff;margin-bottom:24px}
+.steps b{color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button[aria-pressed=true]{background:#98cdff;color:#07172c}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid,.feature{grid-template-columns:1fr}.hero{padding:10px 0 20px}dl{border:0;padding:0}.feature{gap:20px}.wrap{width:calc(100% - 34px)}}
+@media(max-width:940px){.wrap{width:calc(100% - 42px)}.nav-links{gap:10px}.layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:820px){.hero,.layout{grid-template-columns:1fr;gap:20px}.hero{margin-bottom:30px}aside{position:static}.menu{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#09162a;padding:18px;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:9px}.nav{gap:10px}.brand{font-size:14px}.card,.scope{padding:19px}.btn{padding:10px 14px}main.wrap{padding-top:25px}.meter{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-    h2 {
-      font-size: 1.8em;
-      color: #82eaff;
-      margin-bottom: 15px;
-      text-shadow: 0 0 5px #82eaff;
-    }
+.hero h1{font-size:clamp(38px,7vw,80px)}
+.feature{align-items:center;background:linear-gradient(125deg,#173860ee,#0b1729)}
+.preview{position:relative;display:block;overflow:hidden;border-radius:14px;background:#071322;margin-bottom:22px}
+.preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.preview span{position:absolute;right:10px;bottom:10px;background:#071223e8;padding:5px 11px;border:1px solid #ffffff42;border-radius:22px;font-size:13px}
+.preview:hover span{background:#22548c}
+.feature .preview{margin:0}
+details{border-top:1px solid #779bc544;padding:15px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details p:first-of-type{margin-top:15px}
+summary:focus-visible{outline:2px solid var(--accent)}
+.card .actions{margin-top:6px}
+article>div{min-width:0}
+.filters{position:relative}
+@media(max-width:820px){.feature .preview{order:-1}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a>
+<a href="../index.html#projects" aria-current="page">Projects</a>
+<a href="./about.html">About Me</a>
+<a href="../index.html#journey">Journey</a>
+<a href="./certs.html">Certificates</a>
+<a href="./contact.html">Contact</a>
+</nav>
+</div>
+</header>
 
-    .project-section p {
-      color: #d1f1ff;
-      line-height: 1.6;
-    }
 
-    .project-section img {
-      max-width: 100%;
-      height: auto;
-      margin-top: 15px;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
+<main class="wrap" id="main">
+<a class="back" href="../index.html#projects">← All project categories</a>
+<div class="hero"><div class="eyebrow">Htet Paing Aung · Electronics lab</div>
+<h1>Electronics <span>projects.</span></h1>
+<p>These are my circuit designs and lab notes. Open a diagram to inspect the circuit, or explore how my sine wave inverter changed between simulation and the bench.</p></div>
+<div class="filters" role="group" aria-label="Filter circuits" hidden>
+<button class="btn" data-filter="all" aria-pressed="true">All projects</button>
+<button class="btn" data-filter="signals" aria-pressed="false">Signals &amp; modulation</button>
+<button class="btn" data-filter="control" aria-pressed="false">Motor &amp; relay control</button>
+<button class="btn" data-filter="sensors" aria-pressed="false">Sensors</button>
+</div><div class="grid">
+<article class="card feature" data-tags="signals"><div>
+<div class="eyebrow">Analogue and digital design</div><h2>Sine wave inverter</h2>
+<p>I designed a circuit that switches between a sine wave and its inverted form. With a signal generator as the input, I could change the switching period using a mechanical selector.</p>
+<details><summary>Design, bench tests and PCB layout</summary>
+<p><strong>Oscillator.</strong> I chose component values for a 100 Hz Wien bridge oscillator. Its output did not reliably drive the zero-crossing stage. I used a signal generator to test the downstream circuitry in simulation and on the bench. I observed a square wave from the zero-crossing stage when the feedback path was disconnected.</p>
+<p><strong>Timing.</strong> In simulation I used two separate counters. On the bench I cascaded them, using the shortest pulse from the first to drive the second. A mechanical switch selected between 2, 4 and 8 pulses.</p>
+<p><strong>Switching.</strong> A half-period pulse and its complement from a NOT gate controlled the DG211 analogue switches. These selected the normal or inverted sine wave before the final amplifier stage.</p>
+<p><strong>PCB layout.</strong> I created a 3D PCB design in Ultiboard with TE Connectivity connectors for VCC, VSS and ground.</p>
+<p><strong>Open question.</strong> I considered a resistor ratio targeting a gain of 100 for the oscillator signal. I haven’t verified whether that resolves the zero-crossing issue.</p></details><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/Sine-wave-inverter-LAB" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div></div><a class="preview" href="e1.png" target="_blank" rel="noopener noreferrer"><img src="e1.png" alt="Sine wave inverter project image" loading="eager"><span>Full image ↗</span></a></article><article class="card" data-tags="signals"><a class="preview" href="e2.png" target="_blank" rel="noopener noreferrer"><img src="e2.png" alt="Amplitude modulation project image" loading="lazy"><span>Full image ↗</span></a><div class="eyebrow">Communications</div><h2>Amplitude modulation</h2><p>In this physical-layer lab, I compared conventional full-carrier AM with double-sideband suppressed-carrier modulation (DSB-SC). I focused on what changes when the carrier is suppressed.</p><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/AM-modulation" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div></article>
+<article class="card" data-tags="control"><a class="preview" href="e3.png" target="_blank" rel="noopener noreferrer"><img src="e3.png" alt="H-bridge toy motor project image" loading="lazy"><span>Full image ↗</span></a><div class="eyebrow">Motor control</div><h2>H-bridge toy motor</h2><p>I designed a simple H-bridge for a toy motor. The bridge lets the circuit reverse the voltage across the motor to change its direction.</p></article>
+<article class="card" data-tags="sensors"><a class="preview" href="e4.png" target="_blank" rel="noopener noreferrer"><img src="e4.png" alt="LDR circuit in Tinkercad project image" loading="lazy"><span>Full image ↗</span></a><div class="eyebrow">Light sensing</div><h2>LDR circuit in Tinkercad</h2><p>I used Tinkercad to explore how a light-dependent resistor (LDR) responds to changes in light level.</p></article>
+<article class="card" data-tags="control sensors"><a class="preview" href="e5.png" target="_blank" rel="noopener noreferrer"><img src="e5.png" alt="PIR-controlled power saver project image" loading="lazy"><span>Full image ↗</span></a><div class="eyebrow">Motion sensing</div><h2>PIR-controlled power saver</h2><p>I built a motion-triggered LED circuit using a PIR sensor and a transistor. I measured approximately 8.6 V between the LED’s positive terminal and ground. I then explored using a relay module to switch a load in response to motion.</p></article>
+</div></main><footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><nav aria-label="Footer navigation">
+<a href="../index.html">Home</a>
+<a href="./about.html">About Me</a>
+<a href="mailto:resberrypi@gmail.com">Contact Me</a>
+<a href="./certs.html">Certificates</a>
+<a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
 
-    a {
-      color: #00e6e6;
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s, text-shadow 0.3s;
-    }
+<script>
+const filters=document.querySelector('.filters');
+const buttons=filters.querySelectorAll('button');
+const projects=document.querySelectorAll('[data-tags]');
+filters.hidden=false;
+for(const button of buttons){
+ button.addEventListener('click',()=>{
+  const category=button.dataset.filter;
+  for(const item of buttons) item.setAttribute('aria-pressed',String(item===button));
+  for(const project of projects) project.hidden=category!=='all'&&!project.dataset.tags.split(' ').includes(category);
+ });
+}
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
 
-    a:hover {
-      color: #ff00ff;
-      text-shadow: 0 0 8px #ff00ff;
-    }
-
-    .explore-link {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 25px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #00ffea, #1b9aaa);
-      color: #ffffff;
-      font-weight: bold;
-      box-shadow: 0 6px 12px rgba(0, 255, 255, 0.3);
-      transition: all 0.3s;
-    }
-
-    .explore-link:hover {
-      background: linear-gradient(135deg, #ff00ff, #1f4068);
-      box-shadow: 0 10px 20px rgba(255, 0, 255, 0.4);
-      transform: translateY(-3px);
-    }
-
-    @media (max-width: 768px) {
-      h1 {
-        font-size: 2em;
-      }
-      h2 {
-        font-size: 1.5em;
-      }
-      .container {
-        padding: 20px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>Electronics Projects by Htet</h1>
-
-    <div class="project-section">
-      <h2>Sine wave inverter</h2>
-      <p>
-        Although the oscillator is implemented using the Wien bridge by calculating and considering the component values to achieve the desired 100Hz frequency, the unsolvable error occurs when feeding the sine wave into zero costing to convert it into a square wave. The following simulations and circuit- building stages are also tested using the signal generator. Interestingly, the zero crossing generates the square wave from the absence of the feedback routing in the circuit. Although the simulation uses two separate counters, the physical circuit combines two counters, and the first counter with the least pulse width is used to drive the second counter to generate 2, 4, and 8 pulses. Noticeably, those generated square pulses are input into the mechanical switch to control the output flow setting. Next, the generated half-pulse square wave and the not gate inputted of it are used to drive the DG211 IC chip for chopping and producing a normal and inverted sine wave based on the setting of the mechanical switch. In the last stage of the system, the signal is amplified to get an appropriate final output.
- 18
- Finally, the design integration showcased an apparent inversion of the input sine wave, with the period responding appropriately to the mechanical switch settings. Although the generated signal from the Wien bridge is not applicable, the potential remedy involves amplifying it with a 100-gain resistor ratio. The transition from simulation to practical implementation was also considered, with the conversion of the sine wave inversion circuit into a PCB 3D design using TE connectivity for VCC, VSS, and ground with Ultiboard.
-      </p>
-      <img src="e1.png" alt="e1">
-      <a class="explore-link" href="https://github.com/leoxxx00/Sine-wave-inverter-LAB" target="_blank">Details</a>
-    </div>
-
-    <div class="project-section">
-      <h2>AM-modulation</h2>
-      <p>
-         As for networking terms, this project operates on a physical layer. This labwork is about how the AM works in full am and DSB-SC.
-      </p>
-      <img src="e2.png" alt="e2">
-      <a class="explore-link" href="https://github.com/leoxxx00/AM-modulation" target="_blank">Details</a>
-    </div>
-
-     <div class="project-section">
-      <h2>H bridge toy motor design</h2>
-      <p>
-          Simple H bridge toy motor design.
-      </p>
-      <img src="e3.png" alt="e3">
-    </div>
-
-       <div class="project-section">
-      <h2>LDR circuit with tinker card</h2>
-      <p>
-          Light dependant resistor circuit
-      </p>
-      <img src="e4.png" alt="e4">
-      
-    </div>
-
-    <div class="project-section">
-      <h2>Power saver Circuit with relay transistor and PIR motion sensor.</h2>
-      <p>
-         The LED light control circuit with the PIR motion sensor shown in the link is created. Using a data pin to control the base’s current flow will light up the LED. The measured result indicates the voltage drop between a positive node of the LED and the ground estimate at 8.6V; connecting the relay to those connections will allow the sensor to control a relay. The PIR sensor control relay can achieve by replacing the LED and resistor combination with a relay module (ordinarily close to two red terminals of the main Arduino power supply) as shown below.
-      </p>
-      <img src="e5.png" alt="e5">
-      
-    </div>
-
-  </div>
-</body>
-</html>
+</script></body></html>
