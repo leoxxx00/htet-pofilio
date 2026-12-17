@@ -1,194 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5G and IoT Projects</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<title>Embedded Systems Projects | Htet Paing Aung</title>
+<meta name="description" content="Htet Paing Aung’s embedded systems projects in C++, Verilog and PIC assembly.">
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
 
-        body {
-            font-family: 'Roboto Mono', monospace;
-            background-color: #0a0f0b;
-            background-image: url('https://www.ultralibrarian.com/wp-content/uploads/2022/06/shutterstock_13717364781.jpg'), linear-gradient(130deg, #0a0f0b, #1f2b20);
-            background-size: cover, auto;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-position: center;
-            color: #00ffae;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            perspective: 1000px;
-        }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#07172c}
+.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}
+.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}
+.skip:focus{top:8px}
 
-        @keyframes floatIn {
-            0% {
-                opacity: 0;
-                transform: translateY(40px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
 
-        .container {
-            max-width: 900px;
-            margin: 20px;
-            padding: 20px;
-            background-color: rgba(10, 15, 11, 0.9);
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0, 255, 174, 0.3), 0 6px 50px rgba(0, 120, 255, 0.4);
-            border: 1px solid #00ffae;
-            animation: floatIn 1s ease-out forwards;
-            transform-origin: center;
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
-        }
+main{flex:1;padding:69px 0 76px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}
+h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}
+h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
-        .container:hover {
-            transform: scale(1.02) rotateX(3deg) rotateY(-3deg);
-        }
+.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}
+.link:hover{text-decoration:underline}
+.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a:hover{color:var(--accent)}
 
-        h1, h2 {
-            color: #00ffae;
-            text-align: center;
-            text-shadow: 0 0 10px #00ffae, 0 0 20px #00d4ff;
-        }
 
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-        }
+main.wrap{max-width:1100px;padding-block:44px 72px}
+.hero{padding:32px 0 42px;position:relative}
+.hero p{color:var(--muted);max-width:55ch;font-size:18px}
+body:before{content:"";position:absolute;inset:0 0 auto;height:560px;background:url("https://www.ultralibrarian.com/wp-content/uploads/2022/06/shutterstock_13717364781.jpg") center/cover;opacity:.14;mask-image:linear-gradient(black,transparent);pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{display:flex;flex-direction:column}
+h2{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.035em;line-height:1.18;margin:12px 0}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:26px;background:linear-gradient(115deg,#163861f7,#0e1d34f5),url("https://www.transparenttextures.com/patterns/circuitry.png")}
+.feature h2{font-size:clamp(31px,4vw,46px)}
+dl{margin:0;border-left:1px solid #7597c54d;padding-left:26px}
+dt{color:var(--accent);font-size:13px;font-weight:650}
+dd{margin:2px 0 12px;font-size:15px}
+dd:last-child{margin:0}
+.steps{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;color:#c9e3ff;margin-bottom:24px}
+.steps b{color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button[aria-pressed=true]{background:#98cdff;color:#07172c}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid,.feature{grid-template-columns:1fr}.hero{padding:10px 0 20px}dl{border:0;padding:0}.feature{gap:20px}.wrap{width:calc(100% - 34px)}}
+@media(max-width:940px){.wrap{width:calc(100% - 42px)}.nav-links{gap:10px}.layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:820px){.hero,.layout{grid-template-columns:1fr;gap:20px}.hero{margin-bottom:30px}aside{position:static}.menu{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#09162a;padding:18px;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:9px}.nav{gap:10px}.brand{font-size:14px}.card,.scope{padding:19px}.btn{padding:10px 14px}main.wrap{padding-top:25px}.meter{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-        .project-section {
-            margin-bottom: 20px;
-            padding: 20px;
-            border: 1px solid #00ffae;
-            border-radius: 10px;
-            background-color: #162519;
-            background-image: url('https://www.transparenttextures.com/patterns/circuitry.png');
-            background-size: contain;
-            box-shadow: 0 4px 10px rgba(0, 255, 174, 0.3), 0 6px 20px rgba(0, 120, 255, 0.4);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
+.hero h1{font-size:clamp(38px,7vw,80px)}
+.feature{align-items:center;background:linear-gradient(125deg,#173860ee,#0b1729)}
+.preview{position:relative;display:block;overflow:hidden;border-radius:14px;background:#071322;margin-bottom:22px}
+.preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.preview span{position:absolute;right:10px;bottom:10px;background:#071223e8;padding:5px 11px;border:1px solid #ffffff42;border-radius:22px;font-size:13px}
+.preview:hover span{background:#22548c}
+.feature .preview{margin:0}
+details{border-top:1px solid #779bc544;padding:15px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details p:first-of-type{margin-top:15px}
+summary:focus-visible{outline:2px solid var(--accent)}
+.card .actions{margin-top:6px}
+article>div{min-width:0}
+.filters{position:relative}
+@media(max-width:820px){.feature .preview{order:-1}}
 
-        .project-section:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 6px 20px #00d4ff, 0 8px 30px #00ffae;
-        }
+.feature{background:linear-gradient(120deg,#143764f5,#0c1b34f5),url("https://www.transparenttextures.com/patterns/circuitry.png")}
+article.card .actions{margin-top:auto;padding-top:14px}
+.card details{margin-bottom:10px}
+.card details p{margin:12px 0}
+.card details dl{padding:0;border:0;margin-top:16px}
+.card li{margin:10px 0;color:var(--muted)}
+.card ul{padding-left:20px}
+h1{overflow-wrap:anywhere}
+@media(max-width:450px){.hero h1{font-size:clamp(34px,10vw,44px)}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a>
+<a href="../index.html#projects" aria-current="page">Projects</a>
+<a href="./about.html">About Me</a>
+<a href="../index.html#journey">Journey</a>
+<a href="./certs.html">Certificates</a>
+<a href="./contact.html">Contact</a>
+</nav>
+</div>
+</header>
 
-        .project-section h2 {
-            text-shadow: 0 0 8px #00d4ff, 0 0 10px #00ffae;
-        }
 
-        .project-section p {
-            color: #99d4cc;
-        }
+<main class="wrap" id="main">
+<a class="back" href="../index.html#projects">← All project categories</a>
+<div class="hero"><div class="eyebrow">Htet Paing Aung · Digital design</div>
+<h1>Embedded <span>systems.</span></h1>
+<p>I use Verilog, C++ and assembly to explore how hardware responds to code, from timing a traffic light to controlling a motor and testing FPGA reset logic.</p></div>
+<div class="filters" role="group" aria-label="Filter embedded projects" hidden>
+<button class="btn" data-filter="all" aria-pressed="true">All projects</button>
+<button class="btn" data-filter="fpga" aria-pressed="false">FPGA</button>
+<button class="btn" data-filter="arduino" aria-pressed="false">Arduino</button>
+<button class="btn" data-filter="cpp" aria-pressed="false">C++</button>
+<button class="btn" data-filter="pic" aria-pressed="false">PIC assembly</button>
+</div><div class="grid">
+<article class="card feature" data-tags="arduino cpp">
+<div><div class="eyebrow">Arduino · C++</div><h2>Power-saving smart bin</h2><p>I built a bin that opens when someone approaches and displays how full it is. The design combines motion sensing with a transistor-controlled relay to manage power.</p><div class="actions"><a class="btn primary" href="https://lnkd.in/ediftwmp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn " href="https://www.linkedin.com/posts/htet-paing-aung-575468282_project-smart-bin-that-can-open-on-approach-activity-7082022419137196032-q3qm" target="_blank" rel="noopener noreferrer">LinkedIn demo ↗</a>
+</div></div><dl><dt>Inputs</dt><dd>PIR motion sensor and ultrasonic sensor</dd><dt>Control</dt><dd>Arduino and transistor-driven relay</dd><dt>Outputs</dt><dd>Servo motor for the lid, LCD and LED indicators</dd></dl></article>
+<article class="card" data-tags="fpga">
+<div class="eyebrow">FPGA · Shift registers</div><h2>Digital lock system</h2><p>I explored how a shift register can store a sequence of inputs and make several bits available to the lock logic in parallel.</p><details><summary>Why I explored parallel logic</summary><p>I wanted to understand how FPGA circuits perform operations concurrently, a principle used in AI acceleration, telecommunications, aerospace and defence.</p></details><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/VHDLlocksystemparallel.git" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn " href="https://www.tiktok.com/@leond797/video/7444102848540839200?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7438144890251036192" target="_blank" rel="noopener noreferrer">TikTok demo ↗</a>
+</div></article>
+<article class="card" data-tags="fpga">
+<div class="eyebrow">Quartus · Verilog</div><h2>ID generator with BCD and parity</h2><p>I wanted to understand how designers build logic inside a chip. In Quartus, I used Verilog to explore binary-coded decimal (BCD) representation and parity in an ID generator.</p><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/ID-generator-with-BCD-and-Parity.git" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn " href="https://www.linkedin.com/posts/htet-paing-aung-575468282_bruneluniversity-verilog-digitaldesign-activity-7150478954473193472--RSn" target="_blank" rel="noopener noreferrer">LinkedIn demo ↗</a>
+</div></article>
+<article class="card" data-tags="cpp">
+<div class="eyebrow">C++ · Object-oriented programming</div><h2>Traffic light controller</h2><p>I modelled a simple traffic light in C++ to practise organising the light states and their transitions in an object.</p><div class="actions"><a class="btn primary" href="https://lnkd.in/eXHzZSWe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn " href="https://www.linkedin.com/posts/htet-paing-aung-575468282_simple-traffic-light-system-git-hub-activity-7098551514339663873-OZA2" target="_blank" rel="noopener noreferrer">LinkedIn demo ↗</a>
+</div></article>
+<article class="card" data-tags="pic">
+<div class="eyebrow">PIC · Assembly</div><h2>PIC microcontroller programming</h2><p>Writing assembly for a PIC microcontroller helped me connect individual instructions with the processor architecture and the way it represents data in binary.</p><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/Assembly-code-PIC.git" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn " href="https://www.linkedin.com/posts/htet-paing-aung-575468282_embeddedsystems-embeddedsoftware-assembly-activity-7130975642979840000-QoER" target="_blank" rel="noopener noreferrer">LinkedIn demo ↗</a>
+</div></article>
+<article class="card" data-tags="arduino">
+<div class="eyebrow">Arduino · Motor control</div><h2>Motor speed control</h2><p>I used an Arduino to adjust the speed of a motor and observe how the motor responded.</p><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/ArduinoMotorSpeedControl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></article>
+<article class="card" data-tags="arduino">
+<div class="eyebrow">Arduino · Data storage</div><h2>Card reader and writer</h2><p>I built an Arduino system for reading data from a card and writing data back to it.</p><div class="actions"><a class="btn primary" href="https://lnkd.in/ekeHQQ8t" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></article>
+<article class="card" data-tags="arduino cpp">
+<div class="eyebrow">Arduino · C++</div><h2>37 sensors and actuators</h2><p>I wrote C++ examples to explore how Arduino projects read sensor signals and control outputs. Browse the modules by function.</p><details><summary>Browse the module list</summary><dl><dt>Connectivity and identification</dt><dd>Bluetooth, GPS module, card reader and IR receiver</dd><dt>Motion and position</dt><dd>Gyroscope, MPU6050, shock switch, HC-SR501 PIR sensor, joystick and line tracking module</dd><dt>Temperature and environment</dt><dd>Temperature and humidity module, DS18B20, digital temperature sensor, water level detector and light-dependent resistor</dd><dt>Proximity, sound and magnetism</dt><dd>Ultrasonic sensor, obstacle avoidance sensor, photo-interrupter, large microphone, reed switch and linear magnetic Hall sensor</dd><dt>User inputs and switching</dt><dd>Button switch, keypad and relay module</dd><dt>Light, sound and display</dt><dd>Active and passive buzzers, laser, SMD RGB LED, 5 mm two-colour LED, seven-colour flashing module and LCD</dd></dl></details><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/Ardiono-Sensor-and-Actuators-C-explores" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></article>
+<article class="card" data-tags="fpga">
+<div class="eyebrow">Verilog · Sequential logic</div><h2>Counter design and reset timing</h2><p>I used a counter to implement a state table in Verilog, then checked the output waveforms for reset sequences of 2, 4, 6 and 12 states.</p><details><summary>Design and waveform notes</summary><p>I chose the second design for the short two-state reset. I translated the present and next states into pseudocode and used four-bit and two-bit binary values to represent the state and output logic.</p><p>My design notes describe four inputs and two outputs. In the waveform simulation, the 12- and 6-state sequences restarted at their expected points, the 4-state sequence repeated every four states and the 2-state sequence alternated as intended.</p><p>For a gate-level version, I would separate the output logic into a dedicated module, declare the input, output and wire signals, and match the <code>task1</code> instance parameters to the top-level design.</p></details><div class="actions"><a class="btn primary" href="https://github.com/leoxxx00/three-in-with-two-out-Verilog-digital-design/tree/main" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></article>
+</div></main><footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><nav aria-label="Footer navigation">
+<a href="../index.html">Home</a>
+<a href="./about.html">About Me</a>
+<a href="mailto:resberrypi@gmail.com">Contact Me</a>
+<a href="./certs.html">Certificates</a>
+<a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
 
-        a {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            color: #ffffff;
-            background-color: #00ffae;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 10px #00ffae, 0 0 20px #00d4ff;
-        }
+<script>
+const filters=document.querySelector('.filters');
+const buttons=filters.querySelectorAll('button');
+const projects=document.querySelectorAll('[data-tags]');
+filters.hidden=false;
+for(const button of buttons){
+ button.addEventListener('click',()=>{
+  const category=button.dataset.filter;
+  for(const item of buttons) item.setAttribute('aria-pressed',String(item===button));
+  for(const project of projects) project.hidden=category!=='all'&&!project.dataset.tags.split(' ').includes(category);
+ });
+}
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
 
-        a:hover {
-            background-color: #00d4ff;
-            box-shadow: 0 0 20px #00d4ff, 0 0 30px #00ffae;
-            transform: scale(1.05);
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Embedded Systems Projects with C++ and Verilog</h1>
-
-        <div class="project-section">
-            <h2>FPGA programming with Verilog for lock system</h2>
-            <p>
-                The FPGA programming is a powerful tool that drives AI-accelerated chips, telecoms, defense, aerospace, and more. Using a shift register for
-                parallel processing works like an engine’s on/off rhythm to accomplish simultaneous tasks.
-            </p>
-            <a href="https://www.tiktok.com/@leond797/video/7444102848540839200?is_from_webapp=1&sender_device=pc&web_id=7438144890251036192" target="_blank">Watch</a>
-            <a href="https://github.com/leoxxx00/VHDLlocksystemparallel.git" target="_blank">GitHub</a>
-        </div>
-
-        <div class="project-section">
-            <h2>FPGA programming Digital system design</h2>
-            <p>
-                I have often wondered how microprocessors and silicon chips are designed until I came across this interesting digital design subject.
-                Learning with Quartus and Verilog showed me how the brain of modern tech is built.
-            </p>
-            <a href="https://github.com/leoxxx00/ID-generator-with-BCD-and-Parity.git" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_bruneluniversity-verilog-digitaldesign-activity-7150478954473193472--RSn" target="_blank">Watch</a>
-        </div>
-
-        <div class="project-section">
-            <h2>Simple Traffic Light 🚥</h2>
-            <p>C++ OOP coding on a simple traffic light system.</p>
-            <a href="https://lnkd.in/eXHzZSWe" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_simple-traffic-light-system-git-hub-activity-7098551514339663873-OZA2" target="_blank">Watch</a>
-        </div>
-
-        <div class="project-section">
-            <h2>Smart Bin with Power Saving Feature</h2>
-            <p>
-                Smart bin that opens on approach, detects and displays trash levels — powered by Arduino. Features include a transistor-controlled relay,
-                PIR motion sensor for efficient power use. Sensors: Ultrasonic, PIR. Actuators: Servo motor, LCD, LED.
-            </p>
-            <a href="https://lnkd.in/ediftwmp" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_project-smart-bin-that-can-open-on-approach-activity-7082022419137196032-q3qm" target="_blank">Watch</a>
-        </div>
-
-        <div class="project-section">
-            <h2>Assembly Language Programming</h2>
-            <p>
-                Assembly programming with a PIC microcontroller. Completing this coursework sharpened my understanding of both code and the architecture
-                that runs it at the binary level.
-            </p>
-            <a href="https://github.com/leoxxx00/Assembly-code-PIC.git" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_embeddedsystems-embeddedsoftware-assembly-activity-7130975642979840000-QoER" target="_blank">Watch</a>
-        </div>
-
-        <div class="project-section">
-            <h2>Card Reader with Arduino</h2>
-            <p>Simple motor speed control with arduino.</p>
-            <a href="https://github.com/leoxxx00/ArduinoMotorSpeedControl" target="_blank">GitHub</a>
-        </div>
-
-        <div class="project-section">
-            <h2>Arduino motor speed control</h2>
-            <p>Reading and writing system of a card system using Arduino.</p>
-            <a href="https://lnkd.in/ekeHQQ8t" target="_blank">GitHub</a>
-        </div>
-        
-        <div class="project-section">
-            <h2> 37 Sensors and actuators C++ code and Arduino interactions</h2>
-            <p>The sensor and actuators modules include- Blutooth, GPS module, Gyroscope, card reader, temperature and humidity module, DS18B20 Temperature Sensor Module, Button Switch Module, Schock Switch Module, IR Receiver Module, Active Buzzer module, Passive Buzzer Module, Laser Module, SMD RGB LED Module, Photo-Interrupter Module, Two Color LED Module(5mm), Light Dependent Resistor Module, Large Microphone Module, Reed Switch Module, Digital Temperature Sensor, Linear Magnetic Hall Sensor, Linear Magnetic Hall Sensor, Seven-Color flash Module, Joystick Module, Line tracking module, Relay Module, Obstacle Avoidance Sensor, LCD Display, Ultrasonic Sensor Module, MPU6050 Module, HC-SR501 PIR Sensor, Water Level Detection Sensor Module and Keypad Module.</p>
-            <a href="https://github.com/leoxxx00/Ardiono-Sensor-and-Actuators-C-explores" target="_blank">GitHub</a>
-        </div>
-
-        
-              <div class="project-section">
-            <h2>FPGA Digital programming</h2>
-            <p>
-                To summarize, counter architecture is chosen for its simplicity of implementation as a function reset and output. Design choice two is chosen for the short reset with a two-state reset. The specified table is translated into the present and following states in the design synthesis with two outputs and four inputs. Remarkably, the pseudocode is derived accordingly for the reset function, and the state's outputs and inputs are decoded into four-bit binary and two-bit binary values for transformation into Verilog coding.
-As for the output function, the four inputs and their respective resets with two outputs are coded in Verilog inside the output function. Interestingly, the inputs, outputs, and states use the two-bit and forward-bit binary. For the evaluation of the outputs in vector waveform, all the Verilog codes are working perfectly because the twelve and six states reset is resetting and starting correctly, while the four-state reset is repeating every four states and the two-state reset start and reset in alignment with its exact state one and two. 
-If implementing the Verilog code at the gate level, the gate-level output logic requires coding within a dedicated module. Additionally, the declaration of input, output, and wire signals is necessary. Interestingly, the task1 module instance parameters should be adjusted according to the specifications in the main modules.
-            </p>
-            <a href="https://github.com/leoxxx00/three-in-with-two-out-Verilog-digital-design/tree/main" target="_blank">GitHub</a>
-           
-        </div>
-    </div>
-</body>
-</html>
+</script></body></html>
