@@ -1,790 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Htet Paing Aung — Electronic Engineering, AI, Machine Learning, FPGA, IoT, Embedded Systems, Cloud, and Data Analytics projects." />
-  <title>Htet Paing Aung | Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg-1: #030816;
-      --bg-2: #071b3d;
-      --bg-3: #0f2f63;
-      --card: rgba(8, 18, 40, 0.72);
-      --card-border: rgba(120, 214, 255, 0.22);
-      --text: #eef7ff;
-      --muted: #b7cae8;
-      --cyan: #69f3ff;
-      --cyan-strong: #00ffe0;
-      --violet: #d369ff;
-      --gold: #ffd166;
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --max-width: 1200px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      font-family: 'Roboto Mono', monospace;
-      background:
-        radial-gradient(circle at top left, rgba(0, 255, 224, 0.08), transparent 25%),
-        radial-gradient(circle at 85% 15%, rgba(211, 105, 255, 0.12), transparent 20%),
-        linear-gradient(135deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.65;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 4px;
-      border-radius: 10px;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .background-grid {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .background-cube-container {
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      transform-style: preserve-3d;
-      pointer-events: none;
-      opacity: 0.1;
-      z-index: 0;
-    }
-
-    .background-cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: rotateBgCube 50s linear infinite;
-    }
-
-    .background-cube .face {
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.9);
-      background: rgba(0, 255, 224, 0.06);
-      border: 1px solid rgba(0, 255, 224, 0.28);
-      box-shadow: inset 0 0 45px rgba(0, 255, 224, 0.14);
-      backdrop-filter: blur(2px);
-      text-shadow: 0 0 18px rgba(0, 255, 224, 0.4);
-    }
-
-    .front  { transform: rotateY(0deg) translateZ(170px); }
-    .back   { transform: rotateY(180deg) translateZ(170px); }
-    .right  { transform: rotateY(90deg) translateZ(170px); }
-    .left   { transform: rotateY(-90deg) translateZ(170px); }
-    .top    { transform: rotateX(90deg) translateZ(170px); }
-    .bottom { transform: rotateX(-90deg) translateZ(170px); }
-
-    .cube1 { top: 12%; left: 6%; transform: scale(0.95); }
-    .cube2 { top: 58%; right: 4%; transform: scale(0.78); }
-    .cube3 { top: 28%; right: 26%; transform: scale(0.58); }
-    .cube2 .background-cube { animation-duration: 70s; }
-    .cube3 .background-cube { animation-duration: 95s; }
-
-    @keyframes rotateBgCube {
-      from { transform: rotateX(0deg) rotateY(0deg); }
-      to   { transform: rotateX(360deg) rotateY(360deg); }
-    }
-
-    .container {
-      width: min(calc(100% - 2rem), var(--max-width));
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .site-header {
-      padding: 1rem 0 0;
-    }
-
-    .top-nav {
-      display: flex;
-      justify-content: center;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-      padding: 0.9rem 1rem;
-      margin: 1rem auto 1.5rem;
-      background: rgba(5, 12, 29, 0.68);
-      border: 1px solid rgba(105, 243, 255, 0.16);
-      border-radius: 999px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-      width: fit-content;
-      max-width: 100%;
-    }
-
-    .top-nav a {
-      color: var(--muted);
-      padding: 0.75rem 1rem;
-      border-radius: 999px;
-      transition: 0.25s ease;
-      font-size: 0.95rem;
-    }
-
-    .top-nav a:hover,
-    .top-nav a.active {
-      color: var(--text);
-      background: linear-gradient(135deg, rgba(0,255,224,0.18), rgba(211,105,255,0.18));
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 1.4rem;
-      align-items: stretch;
-      padding: 1rem 0 2rem;
-    }
-
-    .hero-card,
-    .stats-card,
-    .intro-card,
-    .project-card,
-    .cta-card,
-    .footer-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-    }
-
-    .hero-card {
-      padding: 2.2rem;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.45rem 0.85rem;
-      border: 1px solid rgba(105,243,255,0.22);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.04);
-      color: var(--cyan);
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      margin: 0 0 0.6rem;
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.4rem, 5vw, 4.7rem);
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      text-shadow: 0 0 24px rgba(105,243,255,0.3), 0 0 34px rgba(211,105,255,0.15);
-    }
-
-    .hero .role-lines {
-      font-size: 1.02rem;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 65ch;
-      font-size: 1rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-top: 1.5rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0.85rem 1.25rem;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-      transition: 0.25s ease;
-      font-weight: 600;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, rgba(0,255,224,0.26), rgba(211,105,255,0.28));
-      color: white;
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.22);
-    }
-
-    .stats-card {
-      padding: 1.6rem;
-      display: grid;
-      gap: 1rem;
-      align-content: start;
-    }
-
-    .stat-box {
-      padding: 1.1rem;
-      border-radius: var(--radius-lg);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .stat-box strong {
-      display: block;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.7rem;
-      color: var(--cyan-strong);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-box span {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .section-block {
-      margin: 0 0 1.6rem;
-    }
-
-    .intro-card {
-      padding: 2rem;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-title h2 {
-      margin: 0;
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.4rem, 2.4vw, 2rem);
-      color: var(--cyan);
-      letter-spacing: 0.04em;
-    }
-
-    .section-title p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .project-card {
-      overflow: hidden;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(105, 243, 255, 0.34);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(105,243,255,0.08);
-    }
-
-    .project-card a {
-      display: block;
-      height: 100%;
-    }
-
-    .project-image {
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .project-card:hover .project-image img {
-      transform: scale(1.05);
-    }
-
-    .project-content {
-      padding: 1.1rem 1.1rem 1.25rem;
-    }
-
-    .project-content h3 {
-      margin: 0 0 0.55rem;
-      color: var(--text);
-      font-size: 1.02rem;
-      line-height: 1.45;
-    }
-
-    .project-content p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .cta-card {
-      padding: 1.8rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 1.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-      margin: 1.5rem 0 2rem;
-    }
-
-    .cta-card h2 {
-      margin: 0 0 0.45rem;
-      font-family: 'Orbitron', sans-serif;
-      color: var(--text);
-    }
-
-    .cta-card p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 60ch;
-    }
-
-    .footer-card {
-      padding: 1.35rem 1.4rem;
-      margin: 0 0 2rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-
-    .footer-links a {
-      color: var(--cyan);
-    }
-
-    .footer-links a:hover {
-      color: white;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .top-nav {
-        border-radius: 24px;
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        width: min(calc(100% - 1rem), var(--max-width));
-      }
-
-      .hero-card,
-      .intro-card,
-      .cta-card,
-      .stats-card,
-      .footer-card {
-        padding: 1.2rem;
-      }
-
-      .hero h1 {
-        font-size: clamp(2rem, 10vw, 3rem);
-      }
-
-      .hero-actions,
-      .footer-inner,
-      .cta-card {
-        align-items: stretch;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .background-cube-container {
-        width: 220px;
-        height: 220px;
-      }
-
-      .background-cube .face {
-        width: 220px;
-        height: 220px;
-        font-size: 1.2rem;
-      }
-
-      .front  { transform: rotateY(0deg) translateZ(110px); }
-      .back   { transform: rotateY(180deg) translateZ(110px); }
-      .right  { transform: rotateY(90deg) translateZ(110px); }
-      .left   { transform: rotateY(-90deg) translateZ(110px); }
-      .top    { transform: rotateX(90deg) translateZ(110px); }
-      .bottom { transform: rotateX(-90deg) translateZ(110px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Htet Paing (Leon) Aung — electrical and electronic engineer, PhD student and independent AI researcher. Explore my research, personal projects and technical journey.">
+<meta name="theme-color" content="#071223">
+<title>Htet Paing (Leon) Aung | Engineer & AI Researcher</title>
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--panel:#0c192c;--panel2:#12243d;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--accent-ink:#07172c;--line:#283d5d;--max:1200px;--shadow:0 18px 60px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}::selection{background:var(--accent);color:var(--accent-ink)}.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}.skip{position:absolute;top:-70px;left:12px;padding:12px;background:var(--accent);color:var(--accent-ink);z-index:100}.skip:focus{top:10px}.header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:#050d1bf5;backdrop-filter:blur(16px)}.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.mark{display:grid;place-items:center;border-radius:10px;width:38px;height:38px;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:850}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{color:var(--muted);font-size:14px;font-weight:600}.nav-links a:hover,.nav-links a:focus-visible{color:var(--accent)}.nav-links .nav-contact{border:1px solid var(--line);padding:9px 16px;border-radius:8px;color:var(--text)}.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}.hero{display:grid;grid-template-columns:1.22fr .9fr;gap:50px;align-items:center;padding:88px 0 72px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%}.hero h1{font-size:clamp(3rem,6.3vw,5.4rem);line-height:.99;letter-spacing:-.065em;margin:24px 0 16px;font-weight:760}.hero h1 span{display:block;color:var(--accent)}.hero h2{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:600;margin:0 0 16px;letter-spacing:-.025em}.hero p{color:var(--muted);font-size:17px;max-width:570px;margin:0 0 28px}.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 19px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-weight:700;transition:background .2s,border .2s,transform .2s}.btn:hover{transform:translateY(-2px);border-color:var(--accent)}.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.primary:hover{background:#b3ddff}.hero-card{border:1px solid #304f79;padding:24px;background:radial-gradient(ellipse at 75% 0%,#173864 0%,transparent 65%),var(--panel);border-radius:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(#000,transparent)}.hero-card>*{position:relative}.hero-card .caption{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}.stack{display:grid;gap:0}.stack-box{background:#112641;border:1px solid #335378;display:flex;align-items:center;gap:15px;padding:16px;border-radius:11px}.stack-box:first-child{background:#16375f;border-color:#538fcc}.stack-box .mini{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;border:1px solid #496b99;background:#142b4b;border-radius:9px;color:var(--accent);font-size:12px;font-family:ui-monospace,monospace;font-weight:700}.stack-box strong{display:block;font-size:15px}.stack-box small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px}.connector{width:1px;height:16px;background:#5a88bd;margin-left:36px;position:relative}.connector:after{content:"";position:absolute;width:5px;height:5px;border-bottom:1px solid #88b9ed;border-right:1px solid #88b9ed;transform:rotate(45deg);bottom:1px;left:-2px}.hero-card-foot{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12px;margin-top:22px}.chip{display:inline-flex;align-items:center;border:1px solid var(--line);background:#0c1b32;border-radius:6px;padding:5px 9px;color:var(--muted);font-size:12px;line-height:1.35}.profile-strip{display:grid;grid-template-columns:1.15fr 1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:78px}.profile-item{padding:20px 24px}.profile-item+.profile-item{border-left:1px solid var(--line)}.profile-item span{display:block;color:var(--accent);text-transform:uppercase;font-size:10px;letter-spacing:.1em;font-weight:750;margin-bottom:4px}.profile-item strong{font-size:15px;display:block}.profile-item small{color:var(--muted);font-size:12px;display:block;line-height:1.45;margin-top:4px}.section{margin-bottom:80px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:23px}.section-head h2{margin:0;font-size:clamp(1.8rem,3.5vw,2.7rem);letter-spacing:-.046em;line-height:1.1}.section-head p{color:var(--muted);margin:8px 0 0;font-size:15px}.section-head>a{flex-shrink:0;color:var(--accent);font-size:14px;font-weight:700}.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:24px;display:flex;flex-direction:column;min-height:260px}.feature:first-child{background:linear-gradient(150deg,#142e50,var(--panel) 70%);border-color:#3a618e}.feature-kicker{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.feature h3{font-size:22px;letter-spacing:-.03em;line-height:1.25;margin:14px 0 9px}.feature p{font-size:14px;color:var(--muted);margin:0 0 14px}.feature .chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:5px;padding-bottom:18px}.feature a{color:var(--accent);font-size:13px;font-weight:700;align-self:flex-start}.feature a:hover{text-decoration:underline}.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:7px;font-size:13px;font-weight:650}.filter[aria-pressed=true]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}.filter:hover:not([aria-pressed=true]){border-color:var(--accent);color:var(--text)}.search{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 12px;width:min(100%,250px);color:var(--muted)}.search input{border:0;background:none;color:var(--text);outline:0;width:100%;min-width:0;font-size:14px}.search:focus-within{outline:2px solid var(--accent)}.search input::placeholder{color:var(--muted)}.search-icon{width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;position:relative;flex-shrink:0;margin-right:3px}.search-icon:after{content:"";position:absolute;width:5px;height:1.5px;background:currentColor;right:-4px;bottom:-2px;transform:rotate(45deg)}.result-info{font-size:12px;color:var(--muted);margin-bottom:15px}.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.project-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden;transition:transform .2s,border .2s}.project-card:hover{transform:translateY(-4px);border-color:var(--accent)}.project-card:focus-within{outline:2px solid var(--accent);outline-offset:3px}.project-card[hidden]{display:none}.project-link{display:flex;flex-direction:column;height:100%}.project-media{position:relative;aspect-ratio:2.1/1;overflow:hidden;background:radial-gradient(ellipse at 60% 30%,#1d5086,#102440 70%);border-bottom:1px solid var(--line)}.project-media[data-kind="Embedded & hardware"]{background:radial-gradient(ellipse at 50% 20%,#304c78,#142641 70%)}.project-media[data-kind="Software & cloud"]{background:radial-gradient(ellipse at 50% 20%,#3d487c,#18243e 70%)}.project-media[data-kind="Security"]{background:radial-gradient(ellipse at 50% 20%,#30466c,#14263c 70%)}.media-pattern{position:absolute;inset:0;background:linear-gradient(90deg,#ffffff0b 1px,transparent 1px),linear-gradient(#ffffff0b 1px,transparent 1px);background-size:19px 19px;display:flex;align-items:center;justify-content:center;gap:12px}.media-pattern span{width:45px;height:45px;border:1px solid #90baff77;border-radius:9px;transform:rotate(45deg);box-shadow:inset 0 0 0 8px #08172d66}.media-pattern span:nth-child(2){width:56px;height:56px;border-color:#c0d9ffae}.project-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;background:#10243c}.project-media img.failed{display:none}.project-card:hover img{transform:scale(1.04)}.project-copy{padding:19px;display:flex;flex-direction:column;flex:1}.project-group{font-weight:650;font-size:11px;color:var(--accent)}.project-copy h3{font-size:19px;letter-spacing:-.025em;line-height:1.27;margin:7px 0}.project-copy p{color:var(--muted);font-size:14px;margin:0 0 17px}.project-open{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text)}.project-open span{color:var(--accent);font-size:17px}.empty{padding:28px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}.about{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:32px}.about h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.045em;margin:0 0 14px;line-height:1.15}.about p{color:var(--muted);margin:0 0 16px}.about a{color:var(--accent);font-weight:700;font-size:14px}.skills{display:grid;gap:15px}.skills h3{margin:0 0 7px;font-size:14px}.chips{display:flex;gap:6px;flex-wrap:wrap}.cta{border:1px solid #3b6094;border-radius:14px;background:linear-gradient(120deg,#173968,#10223c 80%);padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{margin:0 0 5px;font-size:26px;letter-spacing:-.03em}.cta p{margin:0;color:var(--muted);font-size:14px}.footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{color:var(--muted);margin-left:16px}.footer a:hover{color:var(--accent)}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.hero{gap:26px;padding:65px 0 50px}.hero-card{padding:18px}.featured{gap:12px}.feature{padding:18px}.projects{gap:12px}.nav-links{gap:17px}.profile-strip{margin-bottom:60px}}
+@media(max-width:760px){html{scroll-padding-top:82px}.wrap{width:calc(100% - 36px)}.nav{min-height:64px}.menu{display:block}.brand{font-size:14px}.nav-links{display:none;position:absolute;left:0;right:0;top:64px;padding:18px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:5px}.nav-links.open{display:flex}.nav-links a{padding:10px}.hero{grid-template-columns:1fr;gap:30px;padding:46px 0 35px}.hero h1{font-size:clamp(3.1rem,11vw,5rem)}.profile-strip{grid-template-columns:1fr;margin-bottom:48px}.profile-item+.profile-item{border-left:0;border-top:1px solid var(--line)}.profile-item{padding:15px 19px}.section{margin-bottom:55px}.featured{grid-template-columns:1fr}.feature{min-height:0}.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.search{width:100%}.controls{align-items:stretch}.about{grid-template-columns:1fr;gap:22px}.cta{flex-direction:column;align-items:flex-start;padding:23px}.footer a{margin-left:0;margin-right:18px}}
+@media(max-width:480px){.projects{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero .btn{flex:1 1 140px}.hero p{font-size:16px}.filter{font-size:12px;padding:7px 10px}.hero-card .caption{margin-bottom:14px}.stack-box{padding:13px}.cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Deep-blue, macOS-inspired visual treatment; original portfolio layout. */
+body{background:radial-gradient(ellipse 1050px 670px at 85% 0%,#142e55 0%,#081426 50%,transparent 81%),linear-gradient(180deg,#071121 0%,var(--bg) 55%,#071121 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.header{background:rgba(7,15,30,.8);border-bottom-color:rgba(146,187,245,.15);backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.mark{background:linear-gradient(150deg,#a8d6ff,#428df6);box-shadow:0 4px 18px #478bf640}
+.nav-links .nav-contact{border-radius:20px;background:#ffffff08}
+.hero h1{font-weight:740;letter-spacing:-.062em}
+.hero h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff 0%,#8fc6ff 65%,#6eb2ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h2{color:#f2f6ff}
+.eyebrow:before{background:#5b9fff;box-shadow:0 0 14px #459bffb0}
+.btn{border-radius:24px;padding:13px 23px;background:#ffffff08}
+.primary{color:var(--accent-ink);background:linear-gradient(135deg,#a4d6ff,#79b7ff);border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.hero-card{border-radius:25px;background:radial-gradient(ellipse at 82% -5%,#2b538577 0%,transparent 62%),linear-gradient(155deg,#142c4a,#0b182c 80%);border:1px solid #6d9aca38;box-shadow:0 25px 80px #0005,inset 0 1px 0 #ffffff12}
+.hero-card:before{opacity:.5;mask-image:radial-gradient(ellipse at 80% 0%,#000,transparent 75%)}
+.stack-box{border-radius:14px;background:linear-gradient(135deg,#23456780,#132842a0);border:1px solid #7297c33d}
+.stack-box:first-child{background:linear-gradient(135deg,#315f9877,#122b4f);border-color:#79aaff65}
+.stack-box .mini{border-radius:12px;background:linear-gradient(155deg,#2b5687,#142c50);border-color:#8ab9f350;color:#b2daff}
+.profile-strip,.feature,.project-card{border-radius:20px;background:linear-gradient(145deg,#152640ad,#0b1729);border-color:#54709942;box-shadow:inset 0 1px 0 #ffffff08}
+.feature:first-child{background:radial-gradient(ellipse at 90% 0%,#315c9255,transparent 70%),linear-gradient(145deg,#152e4e,#101c30);border-color:#608ec061}
+.project-card:hover{border-color:#8dbdff;box-shadow:0 12px 28px #03081166;transform:translateY(-3px)}
+.chip{border-radius:20px;background:#a5c7ff0c;border-color:#7397c730}
+.filter{border-radius:24px;background:#93baff08}
+.filter[aria-pressed=true]{background:#91c8ff;border-color:#91c8ff}
+.search{border-radius:22px;background:#94b8ff0b}
+.cta{border-radius:24px;background:radial-gradient(ellipse at 90% 0%,#2c58946b,transparent 67%),linear-gradient(125deg,#152e50,#0d1a30);border-color:#6d9aca50}
+.footer{border-top-color:#54709942}
+
+.linkedin-mark{font-weight:850;font-size:12px;letter-spacing:-.06em;display:inline-grid;place-items:center;background:#8cc8ff;color:#07172c;width:21px;height:21px;border-radius:4px}.linkedin-btn{color:#d6e9ff}.linkedin-btn:hover{background:#92baff14}
+
+/* Personal identity and academic journey — retains the blue visual system. */
+.personal-hero{align-items:center;gap:55px;padding-top:76px;padding-bottom:58px}
+.hero .hello{color:#a4c9fa;font-size:17px;font-weight:600;margin:25px 0 7px}
+.personal-hero h1{margin:0 0 16px}
+.personal-hero h2{max-width:550px}
+.personal-location{margin-top:19px;color:var(--muted);font-size:13px}
+.mission-card{padding:31px 29px;min-height:0}
+.mission-top{display:flex;align-items:center;gap:13px;margin-bottom:30px}
+.personal-mark{height:58px;width:58px;flex-shrink:0;border:1px solid #84b8ff68;display:grid;place-items:center;border-radius:18px;background:linear-gradient(150deg,#365f9580,#132b4b);box-shadow:inset 0 1px 0 #c9e8ff30;font-size:33px;font-weight:750;letter-spacing:-.105em;color:#f1f7ff;display:flex;align-items:center;justify-content:center}
+.personal-mark span{color:#8cc8ff}
+.mission-top strong{display:block;font-size:17px;color:#eff6ff;letter-spacing:-.02em}
+.mission-top small{display:block;color:var(--muted);font-size:12px}
+.mission-card h2{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:0 0 10px}
+.hero .mission-statement{font-size:clamp(24px,2.65vw,34px);line-height:1.22;letter-spacing:-.038em;font-weight:650;color:#edf5ff;margin:0 0 16px}
+.mission-statement em{color:#9bd1ff;font-style:normal}
+.hero .mission-detail{font-size:14px;margin:0;color:var(--muted)}
+.mission-divider{height:1px;background:#749ed832;margin:23px 0 16px}
+.mission-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mission-fields strong{display:block;font-size:14px}
+.mission-fields small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:3px}
+.personal-stats .profile-item strong{line-height:1.4}
+.journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.journey-card{border-radius:20px;border:1px solid #54709942;background:linear-gradient(145deg,#152640ad,#0b1729);padding:26px;box-shadow:inset 0 1px 0 #ffffff08}
+.journey-card h3{font-size:20px;letter-spacing:-.025em;margin:0 0 22px}
+.timeline{list-style:none;margin:0 0 0 6px;padding:0 0 0 20px;border-left:1px solid #41638e}
+.timeline li{position:relative;padding:0 0 22px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:"";position:absolute;left:-25px;top:5px;width:8px;height:8px;border-radius:50%;background:#8cc8ff;box-shadow:0 0 0 4px #172f4f}
+.timeline time{display:block;font-size:12px;font-weight:650;color:var(--accent);margin-bottom:5px}
+.timeline strong{display:block;font-size:16px;line-height:1.4}
+.timeline small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.timeline p{font-size:13px;color:var(--muted);margin:7px 0 0}
+@media(max-width:1000px){.nav{gap:15px}.nav-links{gap:15px}.personal-hero{gap:30px}.mission-card{padding:25px}}
+@media(max-width:760px){.personal-hero{padding-top:43px;padding-bottom:32px;gap:26px}.hero .hello{margin-top:18px}.journey-grid{grid-template-columns:1fr;gap:14px}.journey-card{padding:21px}.mission-card{padding:24px}.mission-top{margin-bottom:24px}.mission-fields{gap:10px}}
+
+</style>
 </head>
 <body>
-  <div class="background-grid" aria-hidden="true"></div>
-
-  <div class="background-cube-container cube1" aria-hidden="true">
-    <div class="background-cube">
-      <div class="face front">AI</div>
-      <div class="face back">IoT</div>
-      <div class="face right">CV</div>
-      <div class="face left">FPGA</div>
-      <div class="face top">Cloud</div>
-      <div class="face bottom">ML</div>
-    </div>
-  </div>
-
-  <div class="background-cube-container cube2" aria-hidden="true">
-    <div class="background-cube">
-      <div class="face front">LLM</div>
-      <div class="face back">Cyber</div>
-      <div class="face right">Data</div>
-      <div class="face left">CAD</div>
-      <div class="face top">Code</div>
-      <div class="face bottom">Build</div>
-    </div>
-  </div>
-
-  <div class="background-cube-container cube3" aria-hidden="true">
-    <div class="background-cube">
-      <div class="face front">AWS</div>
-      <div class="face back">Apps</div>
-      <div class="face right">Bots</div>
-      <div class="face left">Labs</div>
-      <div class="face top">DSP</div>
-      <div class="face bottom">EDA</div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container">
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="#projects" class="active">Projects</a>
-        <a href="./public/about.html">About Me</a>
-        <a href="./public/contact.html">Contact</a>
-        <a href="./public/certs.html">Certificates</a>
-      </nav>
-
-      <section class="hero" aria-label="Introduction">
-        <div class="hero-card">
-          <div class="eyebrow">Engineering • AI • Embedded Systems</div>
-          <h1>Htet Paing Aung</h1>
-          <div class="role-lines">
-            Electronic Engineering • Artificial Intelligence • Machine Learning<br />
-            LLM • FPGA • IoT • Embedded Systems • Cloud • AWS • Data Analytics
-          </div>
-          <p>
-            I am a hands-on technologist who enjoys building across hardware and software — from electronics and digital systems to AI agents, machine learning workflows, playable games, and cybersecurity labs. This portfolio highlights practical projects that combine engineering, experimentation, and real implementation.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Explore Projects</a>
-            <a class="btn btn-secondary" href="./public/contact.html">Get in Touch</a>
-          </div>
-        </div>
-
-        <aside class="stats-card" aria-label="Highlights">
-          <div class="stat-box">
-            <strong>10+</strong>
-            <span>Project categories across AI, embedded systems, FPGA, software, AWS, CI-CD, Api developemnts, Databases and Electronics.</span>
-          </div>
-          <div class="stat-box">
-            <strong>Hands-on</strong>
-            <span>Built from real experimentation, prototyping, implementation, and production ready in mind.</span>
-          </div>
-          <div class="stat-box">
-            <strong>Practical</strong>
-            <span>Focused on working demos, applied skills, and educational knowledge sharing.</span>
-          </div>
-        </aside>
-      </section>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="section-block intro-card" aria-labelledby="about-brief">
-      <div class="section-title">
-        <div>
-          <h2 id="about-brief">Personal Brief</h2>
-          <p>A quick overview of my portfolio.</p>
-        </div>
-      </div>
-      <p>
-        As a passionate engineer and builder, I enjoy exploring a wide range of technical domains — from electronics and embedded systems to AI, machine vision, cloud workflows, and software applications. Many of the projects here were developed through personal experimentation and self-driven problem solving.
-      </p>
-      <p>
-        You will find LLM-based chatbot systems, RAG, LLM finetunning, Agentic systems, practical FPGA work, IoT builds, digital design, games, GUI applications, UIUX , Devops, APIs development ,CICD and educational ethical hacking labs. The goal of this portfolio is not only to present finished work, but also to reflect curiosity, growth, and hands-on technical depth.
-      </p>
-      <p>
-        All cybersecurity-related content is presented strictly for educational and ethical learning purposes.
-      </p>
-    </section>
-
-   <section class="section-block" id="projects" aria-labelledby="projects-heading">
-  <div class="section-title">
-    <div>
-      <h2 id="projects-heading">Project Categories</h2>
-      <p>Browse the main areas of work featured in the portfolio.</p>
-    </div>
-  </div>
-
-  <div class="projects-grid">
-    <article class="project-card">
-      <a href="./public/IOT.html" aria-label="Open Internet of Things Projects">
-        <div class="project-image">
-          <img src="./assets/images/IOT.png" alt="Internet of Things projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Internet of Things Projects</h3>
-          <p>Connected device builds, sensing systems, and applied IoT implementations.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/CV.html" aria-label="Open Machine Vision Projects">
-        <div class="project-image">
-          <img src="./assets/images/CV.png" alt="Machine vision projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Machine Vision Projects</h3>
-          <p>Computer vision experiments, image processing, and intelligent visual systems.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/embedded.html" aria-label="Open Embedded and Digital Systems Projects">
-        <div class="project-image">
-          <img src="./assets/images/embedded.png" alt="Embedded and digital systems projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Embedded and Digital Systems</h3>
-          <p>C++, Verilog, digital logic, and hardware-focused system design projects.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/aiproj.html" aria-label="Open Artificial Intelligence Projects">
-        <div class="project-image">
-          <img src="./assets/images/2.png" alt="Artificial intelligence projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Artificial Intelligence Model Training and Deployment</h3>
-          <p>AI workflows, model building, deployment pipelines, and practical experimentation.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/games.html" aria-label="Open Games">
-        <div class="project-image">
-          <img src="./assets/images/games.png" alt="Games projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Games</h3>
-          <p>Playable projects built for interaction, experimentation, and fun.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/ethicalhacking.html" aria-label="Open Ethical Hacking Labs">
-        <div class="project-image">
-          <img src="./assets/images/X.png" alt="Ethical hacking labs preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Ethical Hacking Labs</h3>
-          <p>Educational labs focused on security concepts, testing, and responsible learning.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/e.html" aria-label="Open Electronic Projects">
-        <div class="project-image">
-          <img src="./assets/images/e.png" alt="Electronic projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Electronic Projects</h3>
-          <p>Circuit-based work, practical electronics, and engineering experiments.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/CAD.html" aria-label="Open CAD Design Projects">
-        <div class="project-image">
-          <img src="./assets/images/CAD.png" alt="CAD design projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>CAD Design Projects</h3>
-          <p>Design modeling, technical drafting, and CAD-based engineering work.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/softwares.html" aria-label="Open Software and GUI Applications">
-        <div class="project-image">
-          <img src="./assets/images/softwares.png" alt="Software and GUI application projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Software and GUI Applications</h3>
-          <p>Desktop software, utility tools, and interface-driven projects.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/FPGA.html" aria-label="Open FPGA Projects">
-        <div class="project-image">
-          <img src="./assets/images/FPGA.png" alt="FPGA projects preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Practical FPGA Projects with Vivado and Verilog</h3>
-          <p>Digital design tutorials, FPGA implementations, and hardware development practice.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="./public/certs.html" aria-label="Open Certificates">
-        <div class="project-image">
-          <img src="./assets/images/1.png" alt="Certificates preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>Certificates Achieved</h3>
-          <p>Recognitions, course completions, and professional development milestones.</p>
-        </div>
-      </a>
-    </article>
-
-    <article class="project-card">
-      <a href="https://leoxxx00.github.io/NKP/" aria-label="Open UI UX Web Development project">
-        <div class="project-image">
-          <img src="./assets/images/UIUX.png" alt="UI UX web development project preview" loading="lazy" />
-        </div>
-        <div class="project-content">
-          <h3>UI UX Web Development</h3>
-          <p>Business-focused web UI and UX solutions with a clean and modern user experience.</p>
-        </div>
-      </a>
-    </article>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Leon Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="#focus">Research</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#journey">Journey</a><a href="./public/certs.html">Certificates</a><a class="nav-contact" href="./public/contact.html">Contact ↗</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<section class="hero personal-hero" aria-labelledby="hero-title">
+<div><div class="eyebrow">Engineer · PhD student · AI researcher</div>
+<p class="hello">Hello, I’m Leon.</p>
+<h1 id="hero-title">Htet Paing <span>Aung.</span></h1>
+<h2>Curious about intelligence. Passionate about engineering.</h2>
+<p>I’m an electrical and electronic engineering graduate, AI &amp; embedded systems engineer and independent AI researcher. I enjoy connecting hardware, software and intelligent systems, turning ideas into practical experiments and exploring how technology can benefit humanity.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="btn linkedin-btn" href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer"><span class="linkedin-mark" aria-hidden="true">in</span> LinkedIn <span aria-hidden="true">↗</span></a></div>
+<div class="personal-location">Based in the United Kingdom</div>
+</div>
+<aside class="hero-card mission-card" aria-labelledby="mission-title">
+<div class="mission-top"><div class="personal-mark" aria-hidden="true">L<span>.</span></div><div><strong>Leon Aung</strong><small>Personal research &amp; engineering portfolio</small></div></div>
+<h2 id="mission-title">My mission</h2>
+<p class="mission-statement">To help build intelligence that is <em>safe, explainable, sustainable and accessible.</em></p>
+<p class="mission-detail">I want to contribute to safeguarding humanity from the potential risks of AGI and to help shape a future where intelligent technology is trustworthy and beneficial.</p>
+<div class="mission-divider"></div>
+<div class="mission-fields"><div><strong>AI safety</strong><small>Responsible intelligence</small></div><div><strong>Intelligent hardware</strong><small>Efficient real-world systems</small></div></div>
+</aside>
 </section>
-
-    <footer class="footer-card">
-      <div class="footer-inner">
-        <div>
-          <strong>Htet Paing Aung</strong><br />
-          <span class="muted">• Electronic Engineering • AI • Embedded Systems • Cloud • Ethical Hacking • LLMs • Agentic systems • API development • CI-CD • IOT • DevOps • Networting Protocols • </span>
-        </div>
-        <div class="footer-links" aria-label="Footer links">
-          <a href="./public/about.html">About</a>
-          <a href="./public/contact.html">Contact</a>
-          <a href="./public/certs.html">Certificates</a>
-        </div>
-      </div>
-    </footer>
-  </main>
+<div class="profile-strip personal-stats" aria-label="Academic background and portfolio highlights">
+<div class="profile-item"><span>Education</span><strong>PhD student · Computer Engineering</strong><small>Brunel University of London</small></div>
+<div class="profile-item"><span>Degree</span><strong>BEng EEE (Artificial Intelligence)</strong><small>Upper Second-Class Honours (2:1)</small></div>
+<div class="profile-item"><span>Portfolio on LinkedIn</span><strong>56 projects · 31 credentials</strong><small>Profile snapshot, December 2026</small></div>
+</div>
+<section id="focus" class="section" aria-labelledby="focus-title">
+<div class="section-head"><div><h2 id="focus-title">What I explore</h2><p>My research interests and the technologies I enjoy working with.</p></div></div>
+<div class="featured">
+<article class="feature"><div class="feature-kicker">Independent AI research</div><h3>Adaptive &amp; agentic intelligence</h3><p>Recursive language models, RAG, evolutionary optimisation, agentic systems and learning mechanisms beyond conventional backpropagation.</p><div class="chips"><span class="chip">ARLM</span><span class="chip">LLMs</span><span class="chip">Evolutionary AI</span></div><a href="./public/aiproj.html">Explore AI projects ↗</a></article>
+<article class="feature"><div class="feature-kicker">Applied machine learning</div><h3>Learning from real-world data</h3><p>Exploring deep learning, ECG signal classification, computer vision, data analytics and efficient model development and deployment.</p><div class="chips"><span class="chip">Deep learning</span><span class="chip">ECG</span><span class="chip">Computer vision</span></div><a href="./public/CV.html">Explore machine vision ↗</a></article>
+<article class="feature"><div class="feature-kicker">Electronic engineering</div><h3>Hardware &amp; intelligent systems</h3><p>FPGA, embedded firmware, edge AI and connected devices, combining reliable hardware with intelligent software and cloud platforms.</p><div class="chips"><span class="chip">FPGA</span><span class="chip">C/C++</span><span class="chip">IoT</span></div><a href="./public/FPGA.html">Explore FPGA projects ↗</a></article>
+</div></section>
+<section class="section" id="projects" aria-labelledby="projects-title">
+<div class="section-head"><div><h2 id="projects-title">Project portfolio</h2><p>Explore working prototypes, research experiments and technical projects by discipline.</p></div></div>
+<div class="controls"><div class="filters" aria-label="Filter projects" role="group">
+<button type="button" class="filter" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter" data-filter="AI & research" aria-pressed="false">AI & research</button><button type="button" class="filter" data-filter="Embedded & hardware" aria-pressed="false">Hardware & IoT</button><button type="button" class="filter" data-filter="Software & cloud" aria-pressed="false">Software & cloud</button><button type="button" class="filter" data-filter="Security" aria-pressed="false">Security</button><button type="button" class="filter" data-filter="Credentials" aria-pressed="false">Credentials</button>
+</div><label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" aria-label="Search project categories" placeholder="Search projects…"></label></div>
+<div class="result-info" id="results" role="status" aria-live="polite">12 project categories</div>
+<div class="projects">
+<article class="project-card" data-group="AI &amp; research" data-search="LLMs, RAG, model training, deployment">
+ <a class="project-link" href="./public/aiproj.html">
+ <div class="project-media" data-kind="AI &amp; research">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/2.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">AI &amp; research</span><h3>Artificial Intelligence</h3><p>AI workflows, model building, deployment pipelines, and practical experimentation.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Embedded &amp; hardware" data-search="FPGA, Vivado, Verilog, hardware acceleration">
+ <a class="project-link" href="./public/FPGA.html">
+ <div class="project-media" data-kind="Embedded &amp; hardware">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/FPGA.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Embedded &amp; hardware</span><h3>FPGA &amp; Digital Design</h3><p>Digital design tutorials, FPGA implementations, and hardware development practice.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Embedded &amp; hardware" data-search="IoT, MQTT, sensors, networking">
+ <a class="project-link" href="./public/IOT.html">
+ <div class="project-media" data-kind="Embedded &amp; hardware">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/IOT.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Embedded &amp; hardware</span><h3>Internet of Things</h3><p>Connected device builds, sensing systems, and applied IoT implementations.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Embedded &amp; hardware" data-search="C++, Verilog, digital logic, firmware">
+ <a class="project-link" href="./public/embedded.html">
+ <div class="project-media" data-kind="Embedded &amp; hardware">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/embedded.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Embedded &amp; hardware</span><h3>Embedded &amp; Digital Systems</h3><p>C++, Verilog, digital logic, and hardware-focused system design projects.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="AI &amp; research" data-search="Computer vision, image processing, ML">
+ <a class="project-link" href="./public/CV.html">
+ <div class="project-media" data-kind="AI &amp; research">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/CV.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">AI &amp; research</span><h3>Machine Vision</h3><p>Computer vision experiments, image processing, and intelligent visual systems.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Embedded &amp; hardware" data-search="Electronics, circuits, PCB, prototyping">
+ <a class="project-link" href="./public/e.html">
+ <div class="project-media" data-kind="Embedded &amp; hardware">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/e.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Embedded &amp; hardware</span><h3>Electronic Engineering</h3><p>Circuit-based work, practical electronics, and engineering experiments.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Software &amp; cloud" data-search="GUI, desktop, application development">
+ <a class="project-link" href="./public/softwares.html">
+ <div class="project-media" data-kind="Software &amp; cloud">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/softwares.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Software &amp; cloud</span><h3>Software &amp; GUI</h3><p>Desktop software, utility tools, and interface-driven projects.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Software &amp; cloud" data-search="Web design, frontend, UI/UX">
+ <a class="project-link" href="https://leoxxx00.github.io/NKP/">
+ <div class="project-media" data-kind="Software &amp; cloud">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/UIUX.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Software &amp; cloud</span><h3>UI/UX &amp; Web Development</h3><p>Business-focused web UI and UX solutions with a clean and modern user experience.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Security" data-search="Ethical hacking, network security, lab research">
+ <a class="project-link" href="./public/ethicalhacking.html">
+ <div class="project-media" data-kind="Security">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/X.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Security</span><h3>Ethical Hacking Labs</h3><p>Educational labs focused on security concepts, testing, and responsible learning.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Embedded &amp; hardware" data-search="CAD, technical drafting, engineering design">
+ <a class="project-link" href="./public/CAD.html">
+ <div class="project-media" data-kind="Embedded &amp; hardware">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/CAD.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Embedded &amp; hardware</span><h3>CAD Design</h3><p>Design modeling, technical drafting, and CAD-based engineering work.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Software &amp; cloud" data-search="Interactive applications, game development">
+ <a class="project-link" href="./public/games.html">
+ <div class="project-media" data-kind="Software &amp; cloud">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/games.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Software &amp; cloud</span><h3>Games</h3><p>Playable projects built for interaction, experimentation, and fun.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+<article class="project-card" data-group="Credentials" data-search="Professional development, certificates">
+ <a class="project-link" href="./public/certs.html">
+ <div class="project-media" data-kind="Credentials">
+ <div class="media-pattern" aria-hidden="true"><span></span><span></span><span></span></div>
+ <img src="./assets/images/1.png" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="project-copy"><span class="project-group">Credentials</span><h3>Certificates</h3><p>Recognitions, course completions, and professional development milestones.</p><span class="project-open">View projects <span aria-hidden="true">↗</span></span></div>
+ </a></article>
+</div>
+<div class="empty" id="empty" hidden>No matching projects. Try another search or select All.</div>
+</section>
+<section class="section about" id="about" aria-labelledby="about-title">
+<div><h2 id="about-title">A little more about me.</h2><p>I’m a naturally curious person who enjoys learning how things work — from electronic circuits and digital logic to the way intelligent systems learn, reason and interact with their surroundings.</p><p>My path has taken me from engineering management and music production in Myanmar to electronic engineering and AI research in the UK. I enjoy building interdisciplinary projects, experimenting with new ideas and sharing what I learn.</p><p>I believe powerful technology should also be responsible, trustworthy and beneficial to humanity. My cybersecurity work is for ethical testing and education.</p><a href="./public/about.html">More about my background ↗</a></div>
+<div class="skills" aria-label="Technical skills">
+<div><h3>AI &amp; research</h3><div class="chips"><span class="chip">Python</span><span class="chip">Machine learning</span><span class="chip">Deep learning</span><span class="chip">LLMs / RAG</span><span class="chip">Reinforcement learning</span><span class="chip">Evolutionary computation</span><span class="chip">Computer vision</span><span class="chip">Explainable AI</span></div></div>
+<div><h3>Hardware &amp; electronic engineering</h3><div class="chips"><span class="chip">C / C++</span><span class="chip">Verilog / VHDL</span><span class="chip">FPGA</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">Embedded systems</span><span class="chip">Edge AI</span></div></div>
+<div><h3>Software, cloud &amp; connectivity</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">MLOps / CI/CD</span><span class="chip">MQTT</span><span class="chip">Modbus</span><span class="chip">Networking</span><span class="chip">SQLite</span><span class="chip">Cybersecurity</span></div></div>
+</div></section>
+<section class="section journey" id="journey" aria-labelledby="journey-title">
+<div class="section-head"><div><h2 id="journey-title">My journey</h2><p>Education, professional experiences and creative interests.</p></div></div>
+<div class="journey-grid">
+<div class="journey-card"><h3>Education</h3><ol class="timeline">
+<li><time>October 2026 – present</time><strong>PhD in Computer Engineering</strong><small>Brunel University of London</small><p>Research interests in AI safety and safer advanced intelligence.</p></li>
+<li><time>September 2024 – July 2026</time><strong>BEng Electrical &amp; Electronic Engineering (Artificial Intelligence)</strong><small>Brunel University of London · 2:1</small><p>AI-focused engineering, including an IoT weather recording project showcased at university.</p></li>
+<li><time>September 2022 – October 2023</time><strong>First-year BEng studies in Electrical &amp; Electronic Engineering</strong><small>University of Gloucestershire</small></li>
+</ol></div>
+<div class="journey-card"><h3>Experience &amp; creativity</h3><ol class="timeline">
+<li><time>November 2026 – present</time><strong>AI &amp; Embedded Systems Engineer</strong><small>Cotswold Cleantech Energy · Freelance, remote</small><p>AI, embedded systems and API development for clean energy technology.</p></li>
+<li><time>January 2019 – January 2021</time><strong>Engineering Manager</strong><small>Ngwe Kyal Phyu Noodle · Myanmar</small><p>Practical engineering, troubleshooting and management in a family-owned business.</p></li>
+<li><time>September 2019 – September 2020</time><strong>Music Producer</strong><small>Independent creative work · Myanmar</small><p>Exploring music and sound production alongside my technical interests.</p></li>
+</ol></div>
+</div></section>
+<section class="section cta"><div><h2>Let's connect.</h2><p>Always interested in exchanging ideas about AI research, engineering and responsible technology.</p></div><a class="btn primary" href="./public/contact.html">Contact me ↗</a></section>
+</main>
+<footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><div><a href="./public/about.html">About</a><a href="./public/certs.html">Certificates</a><a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="./public/contact.html">Contact</a></div></div></footer>
+<script>
+(()=>{const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.project-card')],search=document.querySelector('#search'),result=document.querySelector('#results'),empty=document.querySelector('#empty');let active='All';function update(){const query=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let count=0;for(const card of cards){const haystack=(card.textContent+' '+card.dataset.search).toLowerCase();const visible=(active==='All'||card.dataset.group===active)&&query.every(word=>haystack.includes(word));card.hidden=!visible;if(visible)count++}result.textContent=count+' project '+(count===1?'category':'categories');empty.hidden=count!==0}for(const button of filters){button.addEventListener('click',()=>{active=button.dataset.filter;for(const item of filters)item.setAttribute('aria-pressed',String(item===button));update()})}search.addEventListener('input',update);for(const img of document.querySelectorAll('.project-media img')){const fail=()=>img.classList.add('failed');img.addEventListener('error',fail);if(img.complete&&img.naturalWidth===0)fail()}const menu=document.querySelector('.menu'),nav=document.querySelector('#navlinks');const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});for(const anchor of nav.querySelectorAll('a'))anchor.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});update()})();
+</script>
 </body>
 </html>
