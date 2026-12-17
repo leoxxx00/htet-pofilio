@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<meta
     name="description"
     content="Explore AI projects by Htet, including web crawlers, medical AI, ECG classification, object detection, and research assistants."
   />
@@ -12,394 +13,293 @@
     content="AI, machine learning, deep learning, portfolio, Htet, web crawler, lung X-ray, ECG, object detection, research assistant"
   />
   <meta name="author" content="Htet" />
-  <title>AI Projects by Htet</title>
+  
+<title>AI Projects | Htet Paing Aung</title>
+<style>
+:root{color-scheme:dark;--bg:#050d1b;--text:#f5f8ff;--muted:#b2c2d9;--accent:#8cc8ff;--line:#283d5d;--panel:#0c192c;--max:1200px}
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap');
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse 1000px 650px at 85% 0%,#1a365e 0%,#081426 48%,transparent 81%),linear-gradient(180deg,#071121,#050d1b 55%,#071121);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#07172c}
+.wrap{width:min(var(--max),calc(100% - 88px));margin:auto}
+.skip{position:absolute;top:-80px;left:12px;z-index:99;padding:11px 16px;background:var(--accent);color:#07172c;border-radius:8px}
+.skip:focus{top:8px}
 
-    * {
-      box-sizing: border-box;
-    }
+.header{position:sticky;top:0;z-index:10;background:#070f1ecc;border-bottom:1px solid #92bbf526;backdrop-filter:saturate(145%) blur(22px);-webkit-backdrop-filter:saturate(145%) blur(22px)}
+.nav{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#a8d6ff,#428df6);color:#07172c;box-shadow:0 4px 18px #478bf640;font-size:16px;font-weight:850}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current=page]{color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:20px;background:#ffffff08}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
 
-    html {
-      scroll-behavior: smooth;
-    }
+main{flex:1;padding:69px 0 76px}
+.intro{margin:0 0 33px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:650;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5b9fff;box-shadow:0 0 14px #459bff80}
+h1{margin:17px 0 12px;font-size:clamp(3.1rem,7vw,5.4rem);line-height:1.03;font-weight:740;letter-spacing:-.065em}
+h1 span{color:#a8d3ff;background:linear-gradient(100deg,#e1edff,#8fc6ff 65%,#6eb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.intro p{max-width:600px;color:var(--muted);font-size:17px;margin:0}
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      color: #ffffff;
-      overflow-x: hidden;
+.contact-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:stretch}
+.card{border:1px solid #54709952;border-radius:23px;background:linear-gradient(145deg,#152640c9,#0b1729);padding:27px;box-shadow:inset 0 1px 0 #ffffff0b;min-width:0}
+.email-card{background:radial-gradient(ellipse at 85% 0%,#315b9266,transparent 70%),linear-gradient(155deg,#152e4e,#101c30);border-color:#608ec077;display:flex;flex-direction:column}
+.channel{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+.channel-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,#365e92,#183350);border:1px solid #91c6ff60;color:#dbedff;font-weight:800;font-size:20px;flex-shrink:0}
+.channel h2{margin:0;font-size:19px;letter-spacing:-.025em}
+.channel small{display:block;color:var(--muted);font-size:13px}
+.email-address{display:block;color:#f3f8ff;font-size:clamp(1.23rem,3vw,2rem);letter-spacing:-.04em;font-weight:650;overflow-wrap:anywhere;line-height:1.3;margin:1px 0 12px}
+.email-address:hover{color:var(--accent)}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #6387b15c;background:#ffffff08;border-radius:24px;padding:11px 20px;color:var(--text);font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:#92baff16;border-color:#8cc8ff;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#a4d6ff,#79b7ff);color:#07172c;border-color:#92caff;box-shadow:0 6px 22px #2d7eea36}
+.primary:hover{background:#b5dcff}
+.status{color:var(--accent);min-height:21px;margin-top:10px;font-size:13px}
+.status:empty{margin-top:0;min-height:0}
+.side{display:grid;grid-template-rows:auto auto;gap:17px}
+.side .card{padding:22px 25px}
+.side .channel{margin-bottom:12px}
+.side .channel-icon{width:38px;height:38px;font-size:17px;border-radius:11px}
+.side .card p{margin-bottom:16px}
+.link{font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;gap:10px}
+.link:hover{text-decoration:underline}
+.location-title{margin:0;font-size:17px;font-weight:650}
+.location-copy{color:var(--muted);font-size:14px;margin-top:3px}
+.topics{margin-top:22px;border:1px solid #54709942;border-radius:20px;background:#0d1b30a1;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topics h2{font-size:17px;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;color:#bed2ef;border:1px solid #7397c730;background:#a5c7ff0c;border-radius:20px;padding:5px 12px}
+.footer{border-top:1px solid #54709942;padding:27px 0;color:var(--muted);font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a:hover{color:var(--accent)}
 
-      /* Put bg.jpg in the same folder as this HTML file */
-      background:
-        linear-gradient(rgba(6, 10, 20, 0.72), rgba(6, 10, 20, 0.72)),
-        url('./112233.png') center center / cover no-repeat fixed;
-    }
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}
+.nav-links{gap:15px}
+.contact-grid{gap:15px}
+main{padding:55px 0 65px}
+}
 
-    .page-wrapper {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 40px 20px;
-    }
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}
+.nav{min-height:64px}
+.menu{display:block}
+.brand{font-size:14px}
+.nav-links{display:none;position:absolute;top:64px;left:0;right:0;padding:16px 18px;background:#071121;border-bottom:1px solid var(--line);flex-direction:column;gap:5px;align-items:stretch}
+.nav-links.open{display:flex}
+.nav-links a{padding:10px}
+.contact-grid{grid-template-columns:1fr}
+.card{padding:23px}
+.side .card{padding:22px}
+.topics{align-items:flex-start;flex-direction:column;gap:12px;padding:20px}
+main{padding:37px 0 47px}
+.intro{margin-bottom:25px}
+.back{margin-bottom:19px}
+.footer .wrap{align-items:flex-start;flex-direction:column}
+.footer nav{gap:14px}
+}
 
-    .container {
-      width: 100%;
-      max-width: 960px;
-      padding: 32px;
-      border-radius: 20px;
-      background: rgba(10, 18, 30, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 255, 255, 0.18);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-      animation: fadeIn 0.8s ease-in-out;
-    }
+@media(max-width:400px){.actions .btn{flex:1 1 auto;padding:11px 15px}
+.card{padding:20px}
+.email-address{font-size:1.28rem}
+}
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
+}
 
-    h1 {
-      text-align: center;
-      font-size: 3rem;
-      margin: 0 0 30px;
-      color: #1ce6ff;
-      text-shadow: 0 0 10px rgba(28, 230, 255, 0.9), 0 0 25px rgba(28, 230, 255, 0.4);
-    }
 
-    .intro {
-      text-align: center;
-      color: #d9f8ff;
-      font-size: 1rem;
-      line-height: 1.8;
-      max-width: 760px;
-      margin: 0 auto 32px;
-    }
+/* Original background artwork and contact details, styled to match the portfolio. */
 
-    .project-section {
-      margin-bottom: 28px;
-      padding: 22px;
-      border-radius: 16px;
-      background: linear-gradient(
-        135deg,
-        rgba(0, 255, 255, 0.10),
-        rgba(0, 170, 255, 0.10)
-      );
-      border: 1px solid rgba(0, 255, 255, 0.22);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
 
-    .project-section:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 28px rgba(0, 255, 255, 0.14);
-      border-color: rgba(0, 255, 255, 0.38);
-    }
+.postal-address{font-style:normal;font-size:15px;line-height:1.75;margin:14px 0 0;color:var(--text);padding:13px 15px;border:1px solid #7397c730;border-radius:12px;background:#a5c7ff08}
 
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.7rem;
-      color: #86ecff;
-      text-shadow: 0 0 6px rgba(134, 236, 255, 0.4);
-    }
+.side .card:last-child .channel{margin-bottom:0}
 
-    .project-section p {
-      margin: 0 0 14px;
-      color: #e4faff;
-      line-height: 1.8;
-      font-size: 0.98rem;
-    }
+@media(max-width:440px){.brand{font-size:13px;gap:8px}
+.mark{width:32px;height:32px;font-size:14px}
+}
 
-    .project-section ul {
-      margin: 12px 0 16px 20px;
-      padding: 0;
-      color: #e4faff;
-      line-height: 1.8;
-    }
 
-    .project-section li {
-      margin-bottom: 8px;
-    }
 
-    .project-section img {
-      width: 100%;
-      height: auto;
-      display: block;
-      margin-top: 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
+/* Contact layout and keyboard navigation */
+main.wrap{max-width:1080px;padding-block:clamp(32px,6vh,78px)}
 
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
+.email-card{justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at top right,#244e85aa,transparent 73%),linear-gradient(150deg,#132b49f5,#091528fa)}
 
-    a {
-      color: #00e6e6;
-      text-decoration: none;
-    }
+.email-card .actions{margin-top:10px}
 
-    .explore-link {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #00eaff, #198fb0);
-      color: #ffffff;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      box-shadow: 0 8px 18px rgba(0, 255, 255, 0.18);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
+.email-card .channel{margin-bottom:32px}
 
-    .explore-link:hover {
-      transform: translateY(-3px);
-      background: linear-gradient(135deg, #ff00cc, #3f51b5);
-      box-shadow: 0 10px 22px rgba(255, 0, 204, 0.22);
-    }
+.email-card p{max-width:42ch}
 
-    .footer {
-      margin-top: 10px;
-      text-align: center;
-      color: #cdefff;
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
+.card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 
-    @media (max-width: 768px) {
-      .page-wrapper {
-        padding: 24px 14px;
-      }
+.chip{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px}
 
-      .container {
-        padding: 20px;
-      }
+.chip:hover,.chip:focus-visible{border-color:var(--accent);background:#254670;color:white}
 
-      h1 {
-        font-size: 2.2rem;
-      }
+.status{min-height:24px}
 
-      h2 {
-        font-size: 1.4rem;
-      }
+.status:empty{min-height:24px;margin-top:10px}
 
-      .intro,
-      .project-section p,
-      .project-section ul {
-        font-size: 0.95rem;
-      }
+.postal-address{text-transform:capitalize;letter-spacing:.02em}
 
-      .explore-link {
-        width: 100%;
-        text-align: center;
-      }
-    }
+@media(max-width:930px){.nav{gap:12px}
+.nav-links{gap:10px}
+.nav-links a{font-size:13px}
+.topics{flex-direction:column;align-items:start;gap:12px}
+}
 
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 1.8rem;
-      }
+@media(max-width:760px){body{background-attachment:scroll}
+.nav-links{max-height:calc(100dvh - 64px);overflow:auto}
+.email-card .channel{margin-bottom:18px}
+.actions .btn{min-height:46px}
+.chip{width:100%;justify-content:space-between}
+.chips{width:100%}
+}
 
-      .container {
-        padding: 16px;
-        border-radius: 16px;
-      }
+@media(max-width:350px){.brand{white-space:normal}
+.mark{flex-shrink:0}
+}
 
-      .project-section {
-        padding: 16px;
-      }
-    }
-  </style>
+
+html{scroll-padding-top:95px}
+main.wrap{max-width:1100px}
+.hero,.pair,.work{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{grid-template-columns:1.45fr 1fr;align-items:center;padding-block:32px 52px}
+.hero h1{font-size:clamp(46px,6.4vw,82px)}
+.hero p{max-width:56ch;font-size:17px;color:var(--muted)}
+.hero .actions{margin-top:24px}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.04em;line-height:1.17;margin:0 0 22px}
+h3{margin:0 0 8px;line-height:1.35;letter-spacing:-.02em;font-size:19px}
+.block{margin-bottom:56px}
+.card p:last-child{margin-bottom:0}
+.card a:not(.btn),.block>a{color:var(--accent);font-weight:600}
+.card a:hover,.block>a:hover{text-decoration:underline}
+.bio{background:linear-gradient(145deg,#193863ef,#0b1729f5);border-color:#81b6ff44}
+.bio strong{font-size:22px;line-height:1.35;display:block;letter-spacing:-.03em;margin:14px 0}
+.bio small{display:block;color:#b2c2d9;margin-top:6px}
+hr{border:0;border-top:1px solid #ffffff24;margin:22px 0}
+.work{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.work article{padding:21px}
+.work h3{font-size:17px}
+.work p{font-size:14px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.jump a{border-radius:24px;padding:9px 16px;background:#122440;border:1px solid #315079;color:#d7e9ff;font-size:14px}
+.jump a:hover{background:#234674}
+details{padding:18px 0;border-bottom:1px solid #ffffff20}
+details:last-child{border:0}
+summary{cursor:pointer;font-weight:650;font-size:17px}
+summary::marker{color:var(--accent)}
+details p{padding-top:12px}
+summary:focus-visible{outline:2px solid var(--accent)}
+#contact a{overflow-wrap:anywhere}
+@media(max-width:900px){.work{grid-template-columns:1fr 1fr}.nav-links{gap:8px}}
+@media(max-width:760px){.hero,.pair,.work{grid-template-columns:1fr}.hero{padding:0 0 24px}.jump{margin-bottom:34px}.block{margin-bottom:40px}.hero p{font-size:16px}}
+
+body{background:radial-gradient(ellipse 900px 620px at 75% 0%,#163868,transparent),#060e1d}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.showcase article{display:flex;flex-direction:column;min-width:0}
+.showcase article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:linear-gradient(140deg,#16335b,#0a172b)}
+.showcase img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#081325;border-radius:14px;margin-bottom:20px}
+.showcase article:first-child img{grid-column:2;grid-row:1;margin:0}
+.tools[hidden]{display:none}.showcase article:first-child .actions{padding:0}.showcase article:first-child details{grid-column:1/-1}
+.showcase h2{font-size:24px;margin:10px 0 14px}
+.showcase article:first-child h2{font-size:clamp(28px,4vw,42px)}
+.showcase ul,.showcase ol{color:var(--muted);font-size:15px;padding-left:22px}
+.showcase li{margin:7px 0}
+.showcase .actions{margin-top:auto;padding-top:16px}
+.showcase details{margin-bottom:12px}
+.showcase article[hidden],.showcase img[hidden]{display:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 10px}
+.tools input{background:#0c1b31;border:1px solid var(--line);border-radius:24px;padding:12px 18px;color:white;font:inherit;min-width:0;flex:1 1 220px}
+.tools button[aria-pressed=true]{background:#a1d0ff;color:#081630}
+#count{font-size:14px;color:var(--muted);margin:12px 0 20px}
+@media(max-width:760px){.showcase,.showcase article:first-child{grid-template-columns:1fr}.showcase article:first-child img{grid-column:1;grid-row:auto}.tools button{padding:9px 14px}}
+</style>
 </head>
 <body>
-  <div class="page-wrapper">
-    <div class="container">
-      <h1>AI Projects by Htet</h1>
-
-      <p class="intro">
-        Welcome to my AI project portfolio. Here you can explore my work across
-        machine learning, deep learning, computer vision, NLP, web-based AI tools,
-        and research systems.
-      </p>
-
-      <div class="project-section">
-        <h2>Final year project Brunel University</h2>
-        <p>
-        📌 XAI
-
-🎓 Final Year Project
-
-This project was developed as part of my undergraduate third year final projectdegree at Brunel University London.
-
-📖 Project Description
-
-Multi-AI Electrocardiogram Classification Framework Develop, assess, and implement a comprehensive, multi-model AI system for ECG categorization and ECG-related inquiries.
-Comparative Examination of CNN Parameters* Systematically examine how CNN-based ECG classification performance is affected by dropout, learning rate, batch size, and layer count.
-Data and Signal Processing Insight* Assess the impact of oversampling, signal sampling rate (100 Hz vs 500 Hz), denoising techniques, and feature representation methods (raw ECG, FFT, CWT, RR intervals, PQRST morphology) on model correctness, F1-score, loss, and stability.
-Model Development and Evaluation Design and evaluate the performance of many ECG classification models, including 1D CNN, ResNet1D, LSTM, GRU, Transformer, Capsule Network, and CWT-based explainable ResNet50.
-Evaluate prediction accuracy, robustness, interpretability, computational efficiency, and ecological effect.
-Reliability Verification* To determine the consistency, dependability, and credibility of the best-performing models, do ten-run repeated validation.
-ECG-Specific Language Model Creation* Construct an ECG-focused big language model pipeline that consists of: Lora-based fine-tuning of LLaMA-2. Comparative analysis with quantized LLaMA-3. Assessment of retrieval-augmented generation (RAG) for medically precise question answering. 7.Automated Generation of Question-and-Answer Datasets* Create an agent-based RAG system using Lang Chain/Lang Graph for the automatic generation of Q&A datasets from online sources, hence reducing human labour. Production-Ready Full-Stack Platform Integrate and implement a scalable ECG question-and-answer and assessment platform using Next.js, Fast API, Redis, PostgreSQL, Docker, and AWS.
-🛠️ Technologies Used
-
-Python / JavaScript / HTML/ CSS. Lang
-Frameworks / Libraries (e.g., FastAPI, React, TensorFlow)
-Chain/ Lang graph/ chrome graph/ next.js/ fast api/ AWS /Docker
-👤 Author
-
-HTET PAING AUNG
-
-🎓 Supervisor
-
-Professor Tatiana Kalganova
-
-📄 License
-
-This project is licensed under the MIT License.
-        </p>
-        <p>
-          How to use it: 1. Enter a URL 2. Click Evaluate 3. Click Generate
-          4. Download the generated Q&amp;A pairs. Processing time depends on the size
-          and complexity of the content.
-        </p>
-        <img src="agent.png" alt="Agentic AI web crawler project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://github.com/leoxxx00/X-AI.git" target="_blank">GithubRepo</a>
-          
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>Customer Support Q&amp;A Chatbot</h2>
-        <p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap nav">
+<a class="brand" href="../index.html" aria-label="Htet Paing Aung home"><span class="mark" aria-hidden="true">LA</span>Htet Paing Aung</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation">
+<a href="../index.html#focus">Research</a>
+<a href="../index.html#projects" aria-current="page">Projects</a>
+<a href="./about.html">About Me</a>
+<a href="../index.html#journey">Journey</a>
+<a href="./certs.html">Certificates</a>
+<a href="./contact.html">Contact</a>
+</nav>
+</div>
+</header>
+<main class="wrap" id="main">
+<a class="back" href="../index.html#projects">← All project categories</a>
+<div class="eyebrow">Htet Paing Aung · Research &amp; development</div>
+<h1>AI <span>projects.</span></h1>
+<p style="max-width:65ch;color:var(--muted)">I build models that read heart signals, recognise objects and predict a player’s next move. Explore my experiments, source code and interactive demos.</p>
+<div class="tools" hidden><input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"><button type="button" class="btn" aria-pressed="true">All</button><button type="button" class="btn" aria-pressed="false">Medical AI</button><button type="button" class="btn" aria-pressed="false">Vision</button><button type="button" class="btn" aria-pressed="false">Language &amp; agents</button><button type="button" class="btn" aria-pressed="false">Games</button></div><p id="count" role="status"></p><div class="showcase"><article class="card" data-group="Medical AI"><img src="agent.png" alt="Agentic AI web crawler project preview" /><div><div class="eyebrow">Medical AI</div><h2>Explainable AI for ECG classification</h2><p>For my final-year project at Brunel University of London, I compared ECG classification models and built a language model pipeline to answer questions about heart signals.</p><p>Supervised by Professor Tatiana Kalganova · MIT licence</p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://github.com/leoxxx00/X-AI.git" target="_blank">View on GitHub</a></div><details><summary>Research methods and platform</summary>
+<ul><li>I examined dropout, learning rate, batch size and layer count in convolutional networks.</li>
+<li>I compared oversampling, 100 Hz and 500 Hz sampling, denoising, raw ECGs, FFT and CWT features, RR intervals and PQRST morphology.</li>
+<li>Models included 1D CNN, ResNet1D, LSTM, GRU, Transformer, Capsule Network and an explainable ResNet50 using wavelet images.</li>
+<li>I assessed accuracy, F1 score, loss, stability, robustness, interpretability, computing requirements and environmental impact. The validation plan included ten runs for the best models.</li>
+<li>The language pipeline combined LoRA fine-tuning of LLaMA 2, comparison with quantised LLaMA 3 and retrieval-augmented generation for ECG questions.</li>
+<li>I used LangChain and LangGraph to generate question-and-answer datasets from web sources. The platform stack included Python, TensorFlow, JavaScript, HTML, CSS, React, Next.js, FastAPI, Redis, PostgreSQL, Docker and AWS.</li></ul>
+<h3>Using the Q&amp;A generator</h3><ol><li>Enter a source URL in the project app.</li><li>Select Evaluate, then Generate.</li><li>Download the question-and-answer pairs.</li></ol><p>Processing time depends on the source length and complexity.</p></details></article>
+<article class="card" data-group="Language &amp; agents"><img loading="lazy" src="customer.png" alt="Customer support chatbot project preview" /><div><div class="eyebrow">Language &amp; agents</div><h2>Customer Support Q&amp;A Chatbot</h2><p>
           A LLaMA 2 model fine-tuned on a custom customer support Q&amp;A dataset for
           chatbot applications in business and e-commerce environments.
-        </p>
-        <img src="customer.png" alt="Customer support chatbot project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://github.com/leoxxx00/CustemerSupportQandAchatbot-LLM-.git" target="_blank">GitHub</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>AI for Lung X-ray Analysis</h2>
-        <p>
-          A CNN-based medical imaging project that detects COVID-19, pneumonia,
-          tuberculosis, and normal conditions from lung X-ray images.
-        </p>
-        <img src="y.png" alt="Lung X-ray analysis project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://huggingface.co/spaces/resberry/X-vis" target="_blank">Interact with Model</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>ECG Signal Classification with AI</h2>
-        <p>
+        </p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://github.com/leoxxx00/CustemerSupportQandAchatbot-LLM-.git" target="_blank">GitHub</a></div></article>
+<article class="card" data-group="Medical AI"><img loading="lazy" src="y.png" alt="Lung X-ray analysis project preview" /><div><div class="eyebrow">Medical AI</div><h2>AI for Lung X-ray Analysis</h2><p>I trained a CNN to classify chest X-rays into four dataset categories — COVID-19, pneumonia, tuberculosis and normal. This research demo is for education only.</p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://huggingface.co/spaces/resberry/X-vis" target="_blank">Interact with Model</a></div></article>
+<article class="card" data-group="Medical AI"><img loading="lazy" src="z.png" alt="ECG signal classification project preview" /><div><div class="eyebrow">Medical AI</div><h2>ECG Signal Classification with AI</h2><p>
           An ECG classification project using LSTM models trained on the PTB-XL dataset.
           The model performance varies across classes, with F1 scores ranging from
           approximately 60% to 90%.
-        </p>
-        <img src="z.png" alt="ECG signal classification project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://github.com/leoxxx00/ECG.git" target="_blank">Explore on GitHub</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>YOLO Object Detection Transfer Learning</h2>
-        <p>
+        </p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://github.com/leoxxx00/ECG.git" target="_blank">Explore on GitHub</a></div></article>
+<article class="card" data-group="Vision"><img loading="lazy" src="YOLO.png" alt="YOLO object detection project preview" /><div><div class="eyebrow">Vision</div><h2>YOLO Object Detection Transfer Learning</h2><p>
           A transfer learning project using YOLO for real-time object detection tasks.
           It can be adapted for use cases such as robotics, automation, and defense-related
           detection systems.
-        </p>
-        <img src="YOLO.png" alt="YOLO object detection project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-computervision-opencv-activity-7147719446051094528-pqji/" target="_blank">See Showcase</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>Handwritten Digit Classifier</h2>
-        <p>
+        </p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-computervision-opencv-activity-7147719446051094528-pqji/" target="_blank">See Showcase</a></div></article>
+<article class="card" data-group="Vision"><img loading="lazy" src="x.png" alt="Handwritten digit classifier project preview" /><div><div class="eyebrow">Vision</div><h2>Handwritten Digit Classifier</h2><p>
           A handwritten digit recognition project based on the MNIST dataset using
           edge detection and convolutional neural networks.
-        </p>
-        <img src="x.png" alt="Handwritten digit classifier project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://github.com/leoxxx00/handwrittenclissifier.git" target="_blank">GitHub</a>
-          <a class="explore-link" href="https://huggingface.co/spaces/resberry/digit-classifier" target="_blank">Try Model</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>Tic Tac Toe Game AI</h2>
-        <p>
+        </p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://github.com/leoxxx00/handwrittenclissifier.git" target="_blank">GitHub</a><a class="btn" rel="noopener noreferrer" href="https://huggingface.co/spaces/resberry/digit-classifier" target="_blank">Try Model</a></div></article>
+<article class="card" data-group="Games"><img loading="lazy" src="a.png" alt="Tic Tac Toe AI project preview" /><div><div class="eyebrow">Games</div><h2>Tic Tac Toe Game AI</h2><p>
           A game AI project exploring CNN, LSTM, and hybrid models for strategy learning
           in Tic Tac Toe. This project compares model behavior and performance across
           multiple architectures.
-        </p>
-        <img src="a.png" alt="Tic Tac Toe AI project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://github.com/leoxxx00/TTTGameAI.git" target="_blank">GitHub</a>
-          <a class="explore-link" href="https://www.tiktok.com/@leond797/video/7404166195554864417" target="_blank">Watch Video</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>Rock Paper Scissors with LSTM</h2>
-        <p>
+        </p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://github.com/leoxxx00/TTTGameAI.git" target="_blank">GitHub</a><a class="btn" rel="noopener noreferrer" href="https://www.tiktok.com/@leond797/video/7404166195554864417" target="_blank">Watch Video</a></div></article>
+<article class="card" data-group="Games"><img loading="lazy" src="rps.png" alt="Rock Paper Scissors LSTM project preview" /><div><div class="eyebrow">Games</div><h2>Rock Paper Scissors with LSTM</h2><p>
           A fun AI game project that uses LSTM-based move prediction for Rock Paper
           Scissors gameplay.
-        </p>
-        <img src="rps.png" alt="Rock Paper Scissors LSTM project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://huggingface.co/spaces/resberry/RPS" target="_blank">Play Now</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>Smart AI Web + Research Assistant</h2>
-        <p>
-          This research assistant combines multiple tools to provide accurate,
+        </p></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://huggingface.co/spaces/resberry/RPS" target="_blank">Play Now</a></div></article>
+<article class="card" data-group="Language &amp; agents"><img loading="lazy" src="AIB.png" alt="Smart AI research assistant project preview" /><div><div class="eyebrow">Language &amp; agents</div><h2>Smart AI Web + Research Assistant</h2><p>
+          This research assistant combines multiple tools to generate
           context-aware responses in a RAG-style workflow.
         </p>
-        <ul>
+        <details><summary>Tools and data sources</summary><ul>
           <li><strong>Wikipedia</strong> for general knowledge queries</li>
           <li><strong>Semantic Scholar API</strong> for academic and research questions</li>
           <li><strong>DuckDuckGo</strong> for real-time web search</li>
           <li><strong>Embedding Memory</strong> with FAISS and Sentence Transformers</li>
           <li><strong>LLaMA 3.1</strong> via Hugging Face for response generation</li>
-        </ul>
-        <img src="AIB.png" alt="Smart AI research assistant project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://youtu.be/CDYQPuW_5TA" target="_blank">Video Demo</a>
-        </div>
-      </div>
-
-      <div class="project-section">
-        <h2>DeepSeek AI Agents and Automation Projects</h2>
-        <p>
+        </ul></details></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://youtu.be/CDYQPuW_5TA" target="_blank">Video Demo</a></div></article>
+<article class="card" data-group="Language &amp; agents"><img loading="lazy" src="DS.png" alt="DeepSeek AI automation and agents project preview" /><div><div class="eyebrow">Language &amp; agents</div><h2>DeepSeek AI Agents and Automation Projects</h2><p>
           A collection of 25 AI agent and automation project ideas built around Python,
           automation workflows, and LLM-based tooling.
         </p>
-        <ul>
+        <details><summary>Explore all 25 project ideas</summary><ul>
           <li>Project 1: Text Summarizer AI</li>
           <li>Project 2: Text Generator AI</li>
           <li>Project 3: Grammar and Spelling Checker AI</li>
@@ -425,17 +325,43 @@ This project is licensed under the MIT License.
           <li>Project 23: Financial Analyzer AI</li>
           <li>Project 24: AI-based Job Application Screener</li>
           <li>Project 25: AI Research Paper Summarizer</li>
-        </ul>
-        <img src="DS.png" alt="DeepSeek AI automation and agents project preview" />
-        <div class="button-group">
-          <a class="explore-link" href="https://github.com/leoxxx00/DeepseepAIautomationNAgents.git" target="_blank">GitHub Code</a>
-        </div>
-      </div>
+        </ul></details></div><div class="actions"><a class="btn" rel="noopener noreferrer" href="https://github.com/leoxxx00/DeepseepAIautomationNAgents.git" target="_blank">View on GitHub</a></div></article>
+</div></main><footer class="footer"><div class="wrap"><div>Htet Paing (Leon) Aung · Personal portfolio</div><nav aria-label="Footer navigation">
+<a href="../index.html">Home</a>
+<a href="./about.html">About Me</a>
+<a href="mailto:resberrypi@gmail.com">Contact Me</a>
+<a href="./certs.html">Certificates</a>
+<a href="https://www.linkedin.com/in/htet-paing-aung-575468282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></footer>
+<script>
+const tools=document.querySelector('.tools');
+tools.hidden=false;
+const search=tools.querySelector('input'), filters=tools.querySelectorAll('button'), cards=document.querySelectorAll('.showcase article');
+let category='All';
+function update(){
+ const query=search.value.trim().toLowerCase();
+ let count=0;
+ for(const card of cards){
+  card.hidden=(category!=='All' && category!==card.dataset.group)||!card.textContent.toLowerCase().includes(query);
+  if(!card.hidden)count++;
+ }
+ document.getElementById('count').textContent=count?count+' of '+cards.length+' project entries':'No matches. Clear your search or choose All.';
+}
+filters.forEach(b=>b.onclick=()=>{category=b.textContent;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()});
+search.oninput=update;
+document.querySelectorAll('article img').forEach(img=>{img.onerror=()=>img.hidden=true;if(img.complete&&!img.naturalWidth)img.hidden=true});
+update();
 
-      <div class="footer">
-        Built and designed by Htet
-      </div>
-    </div>
-  </div>
+  // Dismiss the mobile menu when clicking outside it.
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.nav')) {
+      document.getElementById('navlinks').classList.remove('open');
+      document.querySelector('.menu').setAttribute('aria-expanded','false');
+    }
+  });
+
+(()=>{
+const menu=document.querySelector('.menu'),nav=document.getElementById('navlinks');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
+})();
+</script>
 </body>
 </html>
