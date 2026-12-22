@@ -3,169 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore How Machine Vision</title>
+    <meta name="description" content="Explore machine vision projects by Htet Paing Aung, including parking detection, emotion detection, colour detection and YOLO object detection.">
+    <title>Machine Vision Projects</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            color-scheme: dark;
+            --navy: #050b19;
+            --panel: rgba(10, 24, 49, .84);
+            --blue: #60a5fa;
+            --electric: #2563eb;
+            --cyan: #38bdf8;
+            --text: #eaf3ff;
+            --muted: #b4c9e5;
+            --border: rgba(96, 165, 250, .25);
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Orbitron', sans-serif;
-            background-color: #000;
-            background-image: url('https://miro.medium.com/v2/resize:fit:1400/1*8gmgaAkFdI-9OHY5cA93xQ.png'), linear-gradient(130deg, #000000, #1a1a1a);
-            background-size: cover, auto;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-position: center;
-            color: #00ffae;
+            font-family: Inter, system-ui, sans-serif;
+            background: linear-gradient(140deg, rgba(3, 9, 23, .93), rgba(9, 25, 56, .82)),
+                url('https://miro.medium.com/v2/resize:fit:1400/1*8gmgaAkFdI-9OHY5cA93xQ.png') center / cover no-repeat fixed,
+                var(--navy);
+            color: var(--text);
             margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start; /* Changed to allow scrolling */
+            padding: clamp(16px, 4vw, 48px);
             min-height: 100vh;
-            /* Removed overflow: hidden */
         }
+
         .container {
-            max-width: 900px;
-            margin: 20px;
-            padding: 20px;
-            background-color: rgba(0, 0, 0, 0.85);
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0, 255, 174, 0.3), 0 6px 50px rgba(0, 120, 255, 0.4);
-            border: 2px solid #00ffae;
-            position: relative;
-            overflow: hidden;
+            width: min(100%, 980px);
+            margin: 0 auto;
+            padding: clamp(20px, 4vw, 44px);
+            background: linear-gradient(145deg, rgba(16, 35, 65, .78), rgba(4, 13, 30, .88));
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: 0 24px 100px rgba(0, 0, 0, .48), 0 0 50px rgba(37, 99, 235, .12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
         }
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('https://www.transparenttextures.com/patterns/grid-noise.png');
-            opacity: 0.2;
-            z-index: 0;
-        }
+
+        header { text-align: center; margin-bottom: 36px; }
+
         h1, h2 {
-            color: #00ffae;
-            text-align: center;
-            text-shadow: 0 0 10px #00ffae, 0 0 20px #00d4ff;
-            position: relative;
-            z-index: 1;
+            font-family: Orbitron, Inter, system-ui, sans-serif;
+            margin-top: 0;
+            line-height: 1.4;
         }
+
         h1 {
-            font-size: 3rem;
-            margin-bottom: 30px;
+            color: #dbeafe;
+            font-size: clamp(1.7rem, 4.5vw, 2.7rem);
+            letter-spacing: .02em;
+            text-shadow: 0 0 25px rgba(56, 189, 248, .35);
+            margin-bottom: 0;
         }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
         .project-section {
-            margin-bottom: 20px;
-            padding: 20px;
-            border: 2px solid #00ffae;
-            border-radius: 10px;
-            background-color: #111;
-            background-image: url('https://www.transparenttextures.com/patterns/3px-tile.png');
-            background-size: contain;
             position: relative;
-            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(25, 52, 94, .62), var(--panel));
+            box-shadow: inset 0 1px rgba(255, 255, 255, .06), 0 12px 32px rgba(0, 0, 0, .16);
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
         }
-        .project-section h2 {
-            text-shadow: 0 0 8px #00d4ff, 0 0 10px #00ffae;
-        }
-        .project-section p {
-            color: #99d4cc;
-        }
-        a {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            color: #000;
-            background-color: #00ffae;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 10px #00ffae, 0 0 20px #00d4ff;
-        }
-        a:hover {
-            background-color: #00d4ff;
-            box-shadow: 0 0 20px #00d4ff, 0 0 30px #00ffae;
-            transform: translateY(-3px);
-        }
+
         .project-section:hover {
-            box-shadow: 0 0 20px #00d4ff, 0 0 30px #00ffae;
-            transform: scale(1.02);
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, .65);
+            box-shadow: 0 14px 42px rgba(0, 0, 0, .30), 0 0 25px rgba(37, 99, 235, .18);
         }
-        .glitch {
-            font-size: 3rem;
-            position: relative;
-            color: #00ffae;
-            text-shadow: none;
+
+        .project-section h2 {
+            color: #bfdbfe;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
         }
-        .glitch::before, .glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0.8;
-            z-index: -1;
+
+        .project-section p {
+            color: var(--muted);
+            font-size: .95rem;
+            line-height: 1.8;
+            margin: 0 0 24px;
+            flex: 1;
         }
-        .glitch::before {
-            color: #00d4ff;
-            left: 2px;
-            top: 2px;
-            clip: rect(0, 900px, 50px, 0);
-            animation: glitch1 2s infinite linear alternate-reverse;
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        .glitch::after {
-            color: #ff00ff;
-            left: -2px;
-            top: -2px;
-            clip: rect(50px, 900px, 100px, 0);
-            animation: glitch2 2s infinite linear alternate-reverse;
+
+        a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 44px;
+            padding: 10px 17px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .25s, transform .25s, box-shadow .25s;
         }
-        @keyframes glitch1 {
-            0% { clip: rect(0, 900px, 50px, 0); }
-            50% { clip: rect(0, 900px, 40px, 0); }
-            100% { clip: rect(0, 900px, 30px, 0); }
+
+        .watch {
+            color: #fff;
+            background: linear-gradient(120deg, #1d4ed8, #2563eb);
+            box-shadow: 0 5px 18px rgba(37, 99, 235, .32);
         }
-        @keyframes glitch2 {
-            0% { clip: rect(50px, 900px, 100px, 0); }
-            50% { clip: rect(40px, 900px, 90px, 0); }
-            100% { clip: rect(30px, 900px, 80px, 0); }
+
+        .watch:hover {
+            background: #1e40af;
+            box-shadow: 0 6px 22px rgba(56, 189, 248, .32);
+            transform: translateY(-2px);
+        }
+
+        .github {
+            color: #bfdbfe;
+            border-color: var(--border);
+            background: rgba(96, 165, 250, .07);
+        }
+
+        .github:hover {
+            color: #fff;
+            background: rgba(96, 165, 250, .18);
+        }
+
+        a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+
+        @media (max-width: 650px) {
+            .project-grid { grid-template-columns: 1fr; }
+            .project-section { padding: 21px; }
+            body { background-attachment: scroll; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
+            .project-section:hover, a:hover { transform: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1 class="glitch" data-text="Machine Vision Projects">Machine Vision Projects</h1>
-        
-        <div class="project-section">
-            <h2>Free parking space detection Machine Vision</h2>
-            <p>
-            Parking space counting and free space spotting Python computer vision project.....
-            Git Hub link: https://lnkd.in/enJMKU3r
-            </p>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-opencv-computervision-activity-7156106075702722560-G8ff?utm_source=share&utm_medium=member_desktop" target="_blank">Click Here to Watch</a>
+    <main class="container">
+        <header>
+            <h1>Machine Vision Projects</h1>
+        </header>
+
+        <div class="project-grid">
+            <article class="project-section">
+                <h2>Parking Space Detection</h2>
+                <p>Python computer vision project for detecting available parking spaces and counting parking occupancy.</p>
+                <div class="actions">
+                    <a class="watch" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-opencv-computervision-activity-7156106075702722560-G8ff?utm_source=share&amp;utm_medium=member_desktop" target="_blank" rel="noopener noreferrer">Watch Project</a>
+                    <a class="github" href="https://lnkd.in/enJMKU3r" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </article>
+
+            <article class="project-section">
+                <h2>Emotion Detection</h2>
+                <p>Emotion detection project using Python and OpenCV.</p>
+                <div class="actions">
+                    <a class="watch" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-computervision-opencv-activity-7150214794237661185-R5F9?utm_source=share&amp;utm_medium=member_desktop" target="_blank" rel="noopener noreferrer">Watch Project</a>
+                    <a class="github" href="https://lnkd.in/ewsV7Dfb" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </article>
+
+            <article class="project-section">
+                <h2>Yellow Colour Detection</h2>
+                <p>Detecting yellow regions in images using Python, OpenCV and computer vision.</p>
+                <div class="actions">
+                    <a class="watch" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-opencv-computervision-activity-7150481937629954048-i2Q6?utm_source=share&amp;utm_medium=member_desktop" target="_blank" rel="noopener noreferrer">Watch Project</a>
+                </div>
+            </article>
+
+            <article class="project-section">
+                <h2>Object Detection</h2>
+                <p>Object detection project using OpenCV and YOLO.</p>
+                <div class="actions">
+                    <a class="watch" href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-computervision-opencv-activity-7147719446051094528-pqji?utm_source=share&amp;utm_medium=member_desktop" target="_blank" rel="noopener noreferrer">Watch Project</a>
+                    <a class="github" href="https://lnkd.in/eRcsghdY" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </article>
         </div>
-        <div class="project-section">
-            <h2>Emotion Detection</h2>
-            <p>Emotion detection open cv and python project...
-            hashtag#pythonprogramming hashtag#computervision hashtag#opencv 
-            GitHub Link: https://lnkd.in/ewsV7Dfb</p>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-computervision-opencv-activity-7150214794237661185-R5F9?utm_source=share&utm_medium=member_desktop" target="_blank">Click Here to Watch</a>
-        </div>
-        <div class="project-section">
-            <h2>Yellow color detector</h2>
-            <p>Yellow colour detector with Python and open CV.
-                #pythonprogramming #opencv #computervision</p>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-opencv-computervision-activity-7150481937629954048-i2Q6?utm_source=share&utm_medium=member_desktop" target="_blank">Click Here to Watch</a>
-        </div>
-        <div class="project-section">
-            <h2>Object Detection</h2>
-            <p>Project: Object Detection using OpenCV and YOLO
-                GitHub Repository: https://lnkd.in/eRcsghdY
-            </p>
-            <a href="https://www.linkedin.com/posts/htet-paing-aung-575468282_pythonprogramming-computervision-opencv-activity-7147719446051094528-pqji?utm_source=share&utm_medium=member_desktop" target="_blank">Click Here to Watch</a>
-        </div>
-    </div>
+    </main>
 </body>
 </html>
